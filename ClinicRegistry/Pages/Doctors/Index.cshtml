@@ -1,0 +1,24 @@
+@page
+@model ClinicRegistry.Pages.Doctors.IndexModel
+@{
+    ViewData["Title"] = "Лікарі";
+}
+<h1 class="h3">Лікарі поліклініки</h1>
+<div class="table-responsive">
+<table class="table table-hover">
+    <thead class="table-light">
+        <tr><th>ПІБ</th><th>Спеціальність</th><th class="text-end">Кабінет</th><th class="text-end">Пацієнтів</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var d in Model.Rows)
+    {
+        <tr>
+            <td>@d.FullName</td>
+            <td><a asp-page="Info" asp-route-specialty="@d.Specialty">@d.Specialty</a></td>
+            <td class="text-end">@d.Cabinet</td>
+            <td class="text-end">@d.PatientCount</td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>

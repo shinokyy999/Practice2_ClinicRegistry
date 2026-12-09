@@ -11,4 +11,14 @@
 else
 {
     <h1>Інформація про: @Model.Specialty</h1>
+    @if (Model.Doctors.Count == 0)
+    {
+        <p class="text-muted">Лікарів з такою спеціальністю немає.</p>
+    }
+    <ul>
+        @foreach (var d in Model.Doctors)
+        {
+            <li>@d.FullName – кабінет @d.Cabinet</li>
+        }
+    </ul>
 }

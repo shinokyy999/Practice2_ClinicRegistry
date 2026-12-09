@@ -1,11 +1,25 @@
+using ClinicRegistry.Data;
+using Microsoft.EntityFrameworkCore;
+
 // Створюємо "будівельника" застосунку, він читає налаштування (appsettings.json, launchSettings.json)
 var builder = WebApplication.CreateBuilder(args);
 
 // Реєструємо сервіс Razor Pages (без нього сторінки не працюватимуть)
 builder.Services.AddRazorPages();
 
+// Реєструємо контекст бази даних. Рядок підключення беремо з appsettings.json
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 // Збираємо застосунок. Далі налаштовуємо конвеєр middleware
 var app = builder.Build();
+
+// При запуску: застосовуємо міграції і заповнюємо базу, якщо вона порожня
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    DbInitializer.Seed(db);
+}
 
 // Власний middleware: пише в журнал метод, шлях, код відповіді і час обробки запиту
 app.Use(async (context, next) =>

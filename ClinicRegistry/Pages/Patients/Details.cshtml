@@ -8,7 +8,7 @@
     @if (Model.Patient.IsArchived) { <span class="badge bg-secondary">архів</span> }
 </h1>
 <dl class="row">
-    <dt class="col-sm-3">Лікар</dt>            <dd class="col-sm-9">@Model.Patient.DoctorName</dd>
+    <dt class="col-sm-3">Лікар</dt>            <dd class="col-sm-9">@Model.Patient.Doctor?.FullName (@Model.Patient.Doctor?.Specialty)</dd>
     <dt class="col-sm-3">Дата народження</dt>  <dd class="col-sm-9">@Model.Patient.BirthDate.ToString("dd.MM.yyyy") (@Model.Patient.Age р.)</dd>
     <dt class="col-sm-3">Телефон</dt>          <dd class="col-sm-9">@Model.Patient.Phone</dd>
     <dt class="col-sm-3">Номер картки</dt>     <dd class="col-sm-9">@Model.Patient.CardNumber</dd>

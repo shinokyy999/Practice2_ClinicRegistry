@@ -60,7 +60,7 @@ else
                     @if (p.Age >= 60) { <span class="badge bg-warning text-dark">60+</span> }
                     @if (p.IsArchived) { <span class="badge bg-secondary">архів</span> }
                 </td>
-                <td>@p.DoctorName</td>
+                <td>@p.Doctor?.FullName</td>
                 <td>@p.BirthDate.ToString("dd.MM.yyyy")</td>
                 <td class="text-end">@p.Age</td>
                 <td>@p.Phone</td>

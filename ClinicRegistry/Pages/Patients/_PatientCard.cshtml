@@ -9,7 +9,7 @@
                 <span class="badge bg-warning text-dark">60+</span>
             }
         </h5>
-        <p class="card-text mb-1">Лікар: @Model.DoctorName</p>
+        <p class="card-text mb-1">Лікар: @Model.Doctor?.FullName</p>
         <p class="card-text mb-1">Народився: @Model.BirthDate.ToString("dd.MM.yyyy") (@Model.Age р.)</p>
         <p class="card-text mb-1">Телефон: @Model.Phone</p>
         <p class="card-text text-muted">Картка № @Model.CardNumber</p>
