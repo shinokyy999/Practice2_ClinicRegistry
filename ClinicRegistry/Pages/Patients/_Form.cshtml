@@ -1,0 +1,32 @@
+@model Patient
+@* Спільні поля форми для сторінок Create і Edit *@
+
+<div class="mb-3">
+    <label asp-for="FullName" class="form-label"></label> <span class="text-danger">*</span>
+    <input asp-for="FullName" class="form-control" />
+    <span asp-validation-for="FullName" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="DoctorName" class="form-label"></label> <span class="text-danger">*</span>
+    <select asp-for="DoctorName" class="form-select" asp-items="@(new SelectList(PatientStore.Doctors))">
+        <option value="">-- оберіть лікаря --</option>
+    </select>
+    <span asp-validation-for="DoctorName" class="text-danger small"></span>
+</div>
+<div class="row">
+    <div class="col-sm-6 mb-3">
+        <label asp-for="BirthDate" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="BirthDate" class="form-control" />
+        <span asp-validation-for="BirthDate" class="text-danger small"></span>
+    </div>
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Phone" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="Phone" class="form-control" placeholder="+380XXXXXXXXX" />
+        <span asp-validation-for="Phone" class="text-danger small"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="CardNumber" class="form-label"></label> <span class="text-danger">*</span>
+    <input asp-for="CardNumber" class="form-control" placeholder="8 цифр" />
+    <span asp-validation-for="CardNumber" class="text-danger small"></span>
+</div>

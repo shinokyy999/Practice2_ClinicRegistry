@@ -3,29 +3,20 @@
 @{
     ViewData["Title"] = "Новий пацієнт";
 }
-<h1 class="h3">Новий пацієнт</h1>
-<form method="post" class="col-md-6">
-    <div class="mb-3">
-        <label asp-for="Patient.FullName" class="form-label">ПІБ</label>
-        <input asp-for="Patient.FullName" class="form-control" />
+<h1 class="h3 mb-3">Новий пацієнт</h1>
+<div class="row">
+    <div class="col-lg-6">
+        @* novalidate - вимикаємо підказки браузера, помилки показує jQuery Validation *@
+        <form method="post" novalidate>
+            @* for="Patient" - щоб імена полів були Patient.FullName і т.д. *@
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <partial name="_Form" for="Patient" />
+            <button type="submit" class="btn btn-primary">Зберегти</button>
+            <a asp-page="Index" class="btn btn-outline-secondary">Скасувати</a>
+        </form>
     </div>
-    <div class="mb-3">
-        <label asp-for="Patient.DoctorName" class="form-label">Лікар</label>
-        <select asp-for="Patient.DoctorName" class="form-select" asp-items="@(new SelectList(PatientStore.Doctors))"></select>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Patient.BirthDate" class="form-label">Дата народження</label>
-        <input asp-for="Patient.BirthDate" type="date" class="form-control" />
-        <span asp-validation-for="Patient.BirthDate" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Patient.Phone" class="form-label">Телефон</label>
-        <input asp-for="Patient.Phone" class="form-control" placeholder="+380XXXXXXXXX" />
-    </div>
-    <div class="mb-3">
-        <label asp-for="Patient.CardNumber" class="form-label">Номер картки</label>
-        <input asp-for="Patient.CardNumber" class="form-control" />
-    </div>
-    <button type="submit" class="btn btn-primary">Зберегти</button>
-    <a asp-page="Index" class="btn btn-link">Скасувати</a>
-</form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -15,6 +15,7 @@
 </dl>
 
 <a asp-page="Index" class="btn btn-secondary">До списку</a>
+<a asp-page="Edit" asp-route-id="@Model.Patient.Id" class="btn btn-primary">Редагувати</a>
 @if (!Model.Patient.IsArchived)
 {
     <form method="post" asp-page-handler="Archive" asp-route-id="@Model.Patient.Id" class="d-inline">

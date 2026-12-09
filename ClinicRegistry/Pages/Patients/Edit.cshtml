@@ -1,0 +1,21 @@
+@page "{id:int}"
+@model ClinicRegistry.Pages.Patients.EditModel
+@{
+    ViewData["Title"] = "Редагування";
+}
+<h1 class="h3 mb-3">Редагування пацієнта</h1>
+<div class="row">
+    <div class="col-lg-6">
+        <form method="post" novalidate>
+            <input type="hidden" asp-for="Patient.Id" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <partial name="_Form" for="Patient" />
+            <button type="submit" class="btn btn-primary">Зберегти зміни</button>
+            <a asp-page="Details" asp-route-id="@Model.Patient.Id" class="btn btn-outline-secondary">Скасувати</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

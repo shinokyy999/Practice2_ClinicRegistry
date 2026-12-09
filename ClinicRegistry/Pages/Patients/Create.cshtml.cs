@@ -14,12 +14,18 @@ public class CreateModel : PageModel
 
     public IActionResult OnPost()
     {
-        // Перевірка з варіанта: дата народження не може бути в майбутньому
-        if (Patient.BirthDate > DateTime.Today)
-        {
-            ModelState.AddModelError("Patient.BirthDate", "Дата народження не може бути в майбутньому.");
-            return Page();   // показуємо форму ще раз з помилкою
-        }
+        // 1) Перевірка атрибутів ([Required], [StringLength], [RegularExpression], [NotInFuture])
+        if (!ModelState.IsValid) return Page();
+
+        // 2) Номер картки має бути унікальним
+        if (PatientStore.GetAll().Any(p => p.CardNumber == Patient.CardNumber))
+            ModelState.AddModelError("Patient.CardNumber", "Пацієнт з таким номером картки вже існує.");
+
+        // 3) Загальна перевірка для всієї форми: людина не може бути старшою за 120 років
+        if (Patient.BirthDate < DateTime.Today.AddYears(-120))
+            ModelState.AddModelError(string.Empty, "Перевірте дату народження: вік більше 120 років.");
+
+        if (!ModelState.IsValid) return Page();
 
         PatientStore.Add(Patient);
         TempData["Message"] = $"Пацієнта {Patient.FullName} додано.";
