@@ -1,0 +1,7 @@
+@page "{year:int:range(2000,2030)}"
+@model ClinicRegistry.Pages.Stats.YearModel
+@{
+    ViewData["Title"] = "Статистика за рік";
+}
+<h1>Статистика за @Model.Year рік</h1>
+<p>Рік береться з адреси. Якщо рік менший за 2000 або більший за 2030 – буде помилка 404.</p>

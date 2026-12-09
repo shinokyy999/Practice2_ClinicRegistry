@@ -1,0 +1,14 @@
+@page "{specialty?}"
+@model ClinicRegistry.Pages.Doctors.InfoModel
+@{
+    ViewData["Title"] = "Інформація";
+}
+@if (Model.Specialty == null)
+{
+    <h1>Інформація про лікарів</h1>
+    <p>Додайте спеціальність в адресу, наприклад: <a href="/Doctors/Info/терапевт">/Doctors/Info/терапевт</a></p>
+}
+else
+{
+    <h1>Інформація про: @Model.Specialty</h1>
+}

@@ -8,3 +8,27 @@
 ## Структура
 
 - `static/` – статичні сторінки дня 1 (HTML + CSS)
+- `ClinicRegistry/` – проєкт ASP.NET Core Razor Pages
+
+## Як запустити
+
+```
+cd ClinicRegistry
+dotnet run
+```
+
+## Карта сайту
+
+| Сторінка | URL |
+|---|---|
+| Головна | `/` |
+| Пацієнти (список) | `/Patients` |
+| Деталі пацієнта | `/Patients/Details/{id}` |
+| Новий пацієнт | `/Patients/Create` |
+| Редагування пацієнта | `/Patients/Edit/{id}` |
+| Лікарі (список) | `/Doctors` |
+| Інформація за спеціальністю | `/Doctors/Info/{specialty?}` |
+| Статистика за рік | `/Stats/Year/{year}` (2000–2030) |
+| Про нас | `/About` |
+| Контакти | `/Contacts` |
+| Перевірка сервера | `/ping` |
