@@ -4,7 +4,40 @@
     ViewData["Title"] = "Головна";
 }
 
-<div class="text-center">
-    <h1 class="display-5">Електронна реєстратура поліклініки</h1>
-    <p>Запис пацієнтів до лікарів онлайн.</p>
+@* Банер ("герой") *@
+<div class="p-5 mb-4 rounded-3 hero">
+    <h1 class="display-5 fw-bold">Електронна реєстратура поліклініки</h1>
+    <p class="fs-5">Запишіться до лікаря онлайн, без черги біля віконця.</p>
+    <a class="btn btn-light btn-lg" asp-page="/Patients/Index">Список пацієнтів</a>
+</div>
+
+@* Три картки-посилання на розділи *@
+<div class="row row-cols-1 row-cols-md-3 g-3">
+    <div class="col">
+        <div class="card h-100 clinic-card">
+            <div class="card-body">
+                <h5 class="card-title">Пацієнти</h5>
+                <p class="card-text">Список пацієнтів, їхні картки та лікарі.</p>
+                <a asp-page="/Patients/Index" class="btn btn-primary">Перейти</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 clinic-card">
+            <div class="card-body">
+                <h5 class="card-title">Лікарі</h5>
+                <p class="card-text">Хто приймає і в якому кабінеті.</p>
+                <a asp-page="/Doctors/Info" class="btn btn-primary">Перейти</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 clinic-card">
+            <div class="card-body">
+                <h5 class="card-title">Контакти</h5>
+                <p class="card-text">Адреса, телефон і години роботи.</p>
+                <a asp-page="/Contacts" class="btn btn-primary">Перейти</a>
+            </div>
+        </div>
+    </div>
 </div>

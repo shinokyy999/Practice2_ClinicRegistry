@@ -29,3 +29,20 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+/* ===== Власні стилі реєстратури ===== */
+.clinic-navbar { background-color: #0b7a75; }
+.clinic-navbar .nav-link.active { color: #ffe066 !important; font-weight: bold; }
+
+h1, .h3 { color: #0b7a75; }
+
+.hero { background: linear-gradient(135deg, #0b7a75, #3fb8af); color: #fff; }
+.hero h1 { color: #fff; }
+
+.clinic-card { box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+.clinic-card:hover { box-shadow: 0 4px 14px rgba(0, 0, 0, .2); }
+
+/* На телефоні робимо таблицю трохи меншою */
+@media (max-width: 576px) {
+    table { font-size: 12px; }
+    .hero { padding: 1.5rem !important; }
+}

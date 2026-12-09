@@ -2,6 +2,57 @@
 @model ClinicRegistry.Pages.Patients.IndexModel
 @{
     ViewData["Title"] = "Пацієнти";
+    // Яке подання показати: таблиця (за замовчуванням) або картки
+    string view = Request.Query["view"] == "cards" ? "cards" : "table";
 }
-<h1>Пацієнти</h1>
-<p>Тут буде список пацієнтів поліклініки.</p>
+
+@section Header {
+    <div class="alert alert-info py-2">Пацієнти віком 60+ виділені жовтим кольором.</div>
+}
+
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Пацієнти (@Model.Patients.Count)</h1>
+    <div class="btn-group">
+        <a class="btn btn-outline-secondary @(view == "table" ? "active" : "")" asp-route-view="table">Таблиця</a>
+        <a class="btn btn-outline-secondary @(view == "cards" ? "active" : "")" asp-route-view="cards">Картки</a>
+    </div>
+</div>
+
+@if (Model.Patients.Count == 0)
+{
+    <p class="text-muted">Записів немає</p>
+}
+else if (view == "cards")
+{
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        @foreach (var p in Model.Patients)
+        {
+            <div class="col"><partial name="_PatientCard" model="p" /></div>
+        }
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-light">
+            <tr><th>#</th><th>ПІБ</th><th>Лікар</th><th>Дата народження</th><th class="text-end">Вік</th><th>Телефон</th><th>Картка</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var p in Model.Patients)
+        {
+            <tr class="@(p.Age >= 60 ? "table-warning" : "")">
+                <td>@p.Id</td>
+                <td>@p.FullName @if (p.Age >= 60) { <span class="badge bg-warning text-dark">60+</span> }</td>
+                <td>@p.DoctorName</td>
+                <td>@p.BirthDate.ToString("dd.MM.yyyy")</td>
+                <td class="text-end">@p.Age</td>
+                <td>@p.Phone</td>
+                <td>@p.CardNumber</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+    <p class="fw-bold">Усього пацієнтів: @Model.Patients.Count, середній вік: @Model.AverageAge.ToString("N1") р.</p>
+}

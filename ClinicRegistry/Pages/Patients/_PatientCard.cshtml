@@ -1,0 +1,17 @@
+@model Patient
+@* Часткове представлення: картка одного пацієнта *@
+<div class="card h-100 clinic-card @(Model.Age >= 60 ? "border-warning" : "")">
+    <div class="card-body">
+        <h5 class="card-title">
+            @Model.FullName
+            @if (Model.Age >= 60)
+            {
+                <span class="badge bg-warning text-dark">60+</span>
+            }
+        </h5>
+        <p class="card-text mb-1">Лікар: @Model.DoctorName</p>
+        <p class="card-text mb-1">Народився: @Model.BirthDate.ToString("dd.MM.yyyy") (@Model.Age р.)</p>
+        <p class="card-text mb-1">Телефон: @Model.Phone</p>
+        <p class="card-text text-muted">Картка № @Model.CardNumber</p>
+    </div>
+</div>
