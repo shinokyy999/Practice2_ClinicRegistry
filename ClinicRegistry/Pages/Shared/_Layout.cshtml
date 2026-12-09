@@ -17,6 +17,15 @@
         @* Необов'язкова секція: сторінка може додати сюди свій блок *@
         @RenderSection("Header", required: false)
 
+        @* Повідомлення після дії (додано, видалено...) *@
+        @if (TempData["Message"] is string msg)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @msg
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрити"></button>
+            </div>
+        }
+
         <main role="main" class="pb-3">
             @RenderBody()
         </main>

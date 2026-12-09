@@ -1,0 +1,31 @@
+@page
+@model ClinicRegistry.Pages.Patients.CreateModel
+@{
+    ViewData["Title"] = "Новий пацієнт";
+}
+<h1 class="h3">Новий пацієнт</h1>
+<form method="post" class="col-md-6">
+    <div class="mb-3">
+        <label asp-for="Patient.FullName" class="form-label">ПІБ</label>
+        <input asp-for="Patient.FullName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Patient.DoctorName" class="form-label">Лікар</label>
+        <select asp-for="Patient.DoctorName" class="form-select" asp-items="@(new SelectList(PatientStore.Doctors))"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Patient.BirthDate" class="form-label">Дата народження</label>
+        <input asp-for="Patient.BirthDate" type="date" class="form-control" />
+        <span asp-validation-for="Patient.BirthDate" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Patient.Phone" class="form-label">Телефон</label>
+        <input asp-for="Patient.Phone" class="form-control" placeholder="+380XXXXXXXXX" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Patient.CardNumber" class="form-label">Номер картки</label>
+        <input asp-for="Patient.CardNumber" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+    <a asp-page="Index" class="btn btn-link">Скасувати</a>
+</form>

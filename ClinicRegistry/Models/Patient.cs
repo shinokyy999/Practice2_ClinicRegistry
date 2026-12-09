@@ -9,6 +9,7 @@ public class Patient
     public DateTime BirthDate { get; set; }        // дата народження
     public string Phone { get; set; } = "";        // телефон
     public string CardNumber { get; set; } = "";   // номер картки
+    public bool IsArchived { get; set; }           // картка в архіві
 
     // Вік рахуємо з дати народження (у базу не зберігається)
     public int Age
