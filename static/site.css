@@ -1,0 +1,31 @@
+/* Загальні стилі */
+body { font-family: Arial, sans-serif; margin: 0; color: #222; background: #f7fbfb; }
+
+/* Меню */
+.menu { background: #0b7a75; padding: 12px 16px; }
+.menu a { color: #fff; text-decoration: none; margin-right: 18px; }
+.menu a.active, .menu a:hover { color: #ffe066; }
+
+main { max-width: 960px; margin: 0 auto; padding: 16px; }
+h1 { color: #0b7a75; }
+
+/* Таблиця */
+table { border-collapse: collapse; width: 100%; margin-bottom: 24px; background: #fff; }
+th, td { border: 1px solid #cfd8d8; padding: 6px 10px; text-align: left; }
+th { background: #e0f0ef; }
+
+/* Форма */
+form { display: grid; grid-template-columns: 170px 1fr; gap: 8px 12px; max-width: 560px; }
+input, select { padding: 6px; border: 1px solid #aaa; border-radius: 4px; }
+input:invalid { border-color: #d9534f; }
+form button { grid-column: 2; justify-self: start; padding: 8px 20px; background: #0b7a75; color: #fff; border: none; border-radius: 4px; }
+
+footer { text-align: center; padding: 12px; color: #777; }
+
+/* Телефон (ширина до 576px) */
+@media (max-width: 576px) {
+    form { grid-template-columns: 1fr; }
+    form button { grid-column: 1; }
+    .menu a { display: block; margin: 4px 0; }
+    table { font-size: 13px; }
+}

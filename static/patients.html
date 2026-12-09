@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Пацієнти</title>
+    <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+<header>
+    <nav class="menu">
+        <a href="index.html">Головна</a>
+        <a href="patients.html" class="active">Пацієнти</a>
+        <a href="doctors.html">Лікарі</a>
+        <a href="about.html">Про нас</a>
+    </nav>
+</header>
+<main>
+    <h1>Пацієнти</h1>
+    <table>
+        <thead>
+            <tr><th>№</th><th>ПІБ</th><th>Лікар</th><th>Дата народження</th><th>Телефон</th><th>Номер картки</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td>Коваленко Іван Петрович</td><td>Мельник О.В.</td><td>14.02.1958</td><td>+380501112233</td><td>10000001</td></tr>
+            <tr><td>2</td><td>Сидоренко Марія Олегівна</td><td>Бойко С.М.</td><td>03.07.1990</td><td>+380672223344</td><td>10000002</td></tr>
+            <tr><td>3</td><td>Ткаченко Олег Іванович</td><td>Мельник О.В.</td><td>21.11.1975</td><td>+380933334455</td><td>10000003</td></tr>
+            <tr><td>4</td><td>Литвин Анна Сергіївна</td><td>Кравець Н.І.</td><td>09.05.2001</td><td>+380664445566</td><td>10000004</td></tr>
+            <tr><td>5</td><td>Гончар Петро Миколайович</td><td>Бойко С.М.</td><td>30.01.1949</td><td>+380505556677</td><td>10000005</td></tr>
+            <tr><td>6</td><td>Савчук Ірина Василівна</td><td>Кравець Н.І.</td><td>17.09.1985</td><td>+380976667788</td><td>10000006</td></tr>
+        </tbody>
+    </table>
+
+    <section>
+        <h2>Записати пацієнта</h2>
+        <form method="post" action="https://httpbin.org/post">
+            <label for="fn">ПІБ *</label>
+            <input id="fn" name="FullName" required minlength="5" maxlength="100" />
+
+            <label for="dc">Лікар *</label>
+            <select id="dc" name="DoctorId" required>
+                <option value="1">Мельник О.В. (терапевт)</option>
+                <option value="2">Бойко С.М. (кардіолог)</option>
+                <option value="3">Кравець Н.І. (невролог)</option>
+            </select>
+
+            <label for="bd">Дата народження *</label>
+            <input id="bd" name="BirthDate" type="date" required min="1900-01-01" max="2026-12-31" />
+
+            <label for="ph">Телефон *</label>
+            <input id="ph" name="Phone" type="tel" required pattern="\+380\d{9}"
+                   title="Формат: +380XXXXXXXXX (12 цифр після плюса)" placeholder="+380XXXXXXXXX" />
+
+            <label for="cn">Номер картки *</label>
+            <input id="cn" name="CardNumber" required pattern="\d{8}" maxlength="8"
+                   title="Рівно 8 цифр" placeholder="12345678" />
+
+            <button type="submit">Зберегти</button>
+        </form>
+    </section>
+</main>
+<footer>&copy; 2026 Реєстратура поліклініки</footer>
+</body>
+</html>
