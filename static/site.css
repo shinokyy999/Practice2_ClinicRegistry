@@ -27,5 +27,5 @@ footer { text-align: center; padding: 12px; color: #777; }
     form { grid-template-columns: 1fr; }
     form button { grid-column: 1; }
     .menu a { display: block; margin: 4px 0; }
-    table { font-size: 13px; }
+    table { font-size: 13px; display: block; overflow-x: auto; } /* таблицю можна гортати вбік */
 }

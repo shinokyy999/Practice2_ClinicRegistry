@@ -8,7 +8,11 @@
 ## Структура
 
 - `static/` – статичні сторінки дня 1 (HTML + CSS)
-- `ClinicRegistry/` – проєкт ASP.NET Core Razor Pages
+- `ClinicRegistry/` – проєкт ASP.NET Core Razor Pages (.NET 10, EF Core, SQL Server LocalDB)
+- `ClinicRegistry/Models` – класи Doctor, Patient, атрибут NotInFuture
+- `ClinicRegistry/Data` – AppDbContext, DbInitializer
+- `ClinicRegistry/Migrations` – міграції InitialCreate, AddCreatedAt
+- `migrations.sql` – SQL-скрипт усіх міграцій
 
 ## Як запустити
 
@@ -16,6 +20,11 @@
 cd ClinicRegistry
 dotnet run
 ```
+
+База даних `ClinicRegistryDb` створюється автоматично при першому запуску (міграції + тестові дані).
+Команди міграцій (Package Manager Console у Visual Studio): `Add-Migration InitialCreate`, `Update-Database`.
+Або через CLI: `dotnet tool restore`, `dotnet ef database update`.
+
 
 ## Карта сайту
 
