@@ -87,6 +87,11 @@ namespace ClinicRegistry.Migrations
                         .HasMaxLength(8)
                         .HasColumnType("nvarchar(8)");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
+
                     b.Property<int>("DoctorId")
                         .HasColumnType("int");
 
@@ -118,6 +123,7 @@ namespace ClinicRegistry.Migrations
                             Id = 1,
                             BirthDate = new DateTime(1958, 2, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CardNumber = "10000001",
+                            CreatedAt = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DoctorId = 1,
                             FullName = "Коваленко Іван Петрович",
                             IsArchived = false,
@@ -128,6 +134,7 @@ namespace ClinicRegistry.Migrations
                             Id = 2,
                             BirthDate = new DateTime(1990, 7, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CardNumber = "10000002",
+                            CreatedAt = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DoctorId = 2,
                             FullName = "Сидоренко Марія Олегівна",
                             IsArchived = false,
@@ -138,6 +145,7 @@ namespace ClinicRegistry.Migrations
                             Id = 3,
                             BirthDate = new DateTime(1975, 11, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CardNumber = "10000003",
+                            CreatedAt = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DoctorId = 1,
                             FullName = "Ткаченко Олег Іванович",
                             IsArchived = false,
@@ -148,6 +156,7 @@ namespace ClinicRegistry.Migrations
                             Id = 4,
                             BirthDate = new DateTime(2001, 5, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CardNumber = "10000004",
+                            CreatedAt = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DoctorId = 3,
                             FullName = "Литвин Анна Сергіївна",
                             IsArchived = false,
@@ -158,6 +167,7 @@ namespace ClinicRegistry.Migrations
                             Id = 5,
                             BirthDate = new DateTime(1949, 1, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CardNumber = "10000005",
+                            CreatedAt = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DoctorId = 2,
                             FullName = "Гончар Петро Миколайович",
                             IsArchived = false,
@@ -168,6 +178,7 @@ namespace ClinicRegistry.Migrations
                             Id = 6,
                             BirthDate = new DateTime(1985, 9, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CardNumber = "10000006",
+                            CreatedAt = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DoctorId = 3,
                             FullName = "Савчук Ірина Василівна",
                             IsArchived = false,
@@ -178,6 +189,7 @@ namespace ClinicRegistry.Migrations
                             Id = 7,
                             BirthDate = new DateTime(1962, 4, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CardNumber = "10000007",
+                            CreatedAt = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DoctorId = 1,
                             FullName = "Бондар Василь Андрійович",
                             IsArchived = false,
@@ -188,6 +200,7 @@ namespace ClinicRegistry.Migrations
                             Id = 8,
                             BirthDate = new DateTime(2004, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CardNumber = "10000008",
+                            CreatedAt = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DoctorId = 2,
                             FullName = "Остапенко Юлія Романівна",
                             IsArchived = false,
@@ -198,6 +211,7 @@ namespace ClinicRegistry.Migrations
                             Id = 9,
                             BirthDate = new DateTime(1955, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CardNumber = "10000009",
+                            CreatedAt = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DoctorId = 2,
                             FullName = "Шевчук Андрій Олегович",
                             IsArchived = false,
@@ -208,6 +222,7 @@ namespace ClinicRegistry.Migrations
                             Id = 10,
                             BirthDate = new DateTime(1998, 3, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CardNumber = "10000010",
+                            CreatedAt = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DoctorId = 3,
                             FullName = "Кузьменко Дарина Ігорівна",
                             IsArchived = false,

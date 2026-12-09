@@ -18,6 +18,11 @@ public class AppDbContext : DbContext
             .HasIndex(p => p.CardNumber)
             .IsUnique();
 
+        // Дату створення картки заповнює сама база (поточна дата сервера)
+        modelBuilder.Entity<Patient>()
+            .Property(p => p.CreatedAt)
+            .HasDefaultValueSql("GETDATE()");
+
         // Зв'язок "один лікар - багато пацієнтів".
         // Restrict: не можна видалити лікаря, у якого є пацієнти
         modelBuilder.Entity<Patient>()
@@ -35,16 +40,16 @@ public class AppDbContext : DbContext
 
         // Початкові дані (10 пацієнтів). Дати фіксовані, бо DateTime.Now тут не можна
         modelBuilder.Entity<Patient>().HasData(
-            new Patient { Id = 1,  FullName = "Коваленко Іван Петрович",   BirthDate = new DateTime(1958, 2, 14),  Phone = "+380501112233", CardNumber = "10000001", DoctorId = 1 },
-            new Patient { Id = 2,  FullName = "Сидоренко Марія Олегівна",  BirthDate = new DateTime(1990, 7, 3),   Phone = "+380672223344", CardNumber = "10000002", DoctorId = 2 },
-            new Patient { Id = 3,  FullName = "Ткаченко Олег Іванович",    BirthDate = new DateTime(1975, 11, 21), Phone = "+380933334455", CardNumber = "10000003", DoctorId = 1 },
-            new Patient { Id = 4,  FullName = "Литвин Анна Сергіївна",     BirthDate = new DateTime(2001, 5, 9),   Phone = "+380664445566", CardNumber = "10000004", DoctorId = 3 },
-            new Patient { Id = 5,  FullName = "Гончар Петро Миколайович",  BirthDate = new DateTime(1949, 1, 30),  Phone = "+380505556677", CardNumber = "10000005", DoctorId = 2 },
-            new Patient { Id = 6,  FullName = "Савчук Ірина Василівна",    BirthDate = new DateTime(1985, 9, 17),  Phone = "+380976667788", CardNumber = "10000006", DoctorId = 3 },
-            new Patient { Id = 7,  FullName = "Бондар Василь Андрійович",  BirthDate = new DateTime(1962, 4, 2),   Phone = "+380687778899", CardNumber = "10000007", DoctorId = 1 },
-            new Patient { Id = 8,  FullName = "Остапенко Юлія Романівна",  BirthDate = new DateTime(2004, 12, 25), Phone = "+380638889900", CardNumber = "10000008", DoctorId = 2 },
-            new Patient { Id = 9,  FullName = "Шевчук Андрій Олегович",    BirthDate = new DateTime(1955, 8, 8),   Phone = "+380951231231", CardNumber = "10000009", DoctorId = 2 },
-            new Patient { Id = 10, FullName = "Кузьменко Дарина Ігорівна", BirthDate = new DateTime(1998, 3, 19),  Phone = "+380731112244", CardNumber = "10000010", DoctorId = 3 }
+            new Patient { Id = 1,  FullName = "Коваленко Іван Петрович",   BirthDate = new DateTime(1958, 2, 14),  Phone = "+380501112233", CardNumber = "10000001", DoctorId = 1, CreatedAt = new DateTime(2026, 12, 1) },
+            new Patient { Id = 2,  FullName = "Сидоренко Марія Олегівна",  BirthDate = new DateTime(1990, 7, 3),   Phone = "+380672223344", CardNumber = "10000002", DoctorId = 2, CreatedAt = new DateTime(2026, 12, 1) },
+            new Patient { Id = 3,  FullName = "Ткаченко Олег Іванович",    BirthDate = new DateTime(1975, 11, 21), Phone = "+380933334455", CardNumber = "10000003", DoctorId = 1, CreatedAt = new DateTime(2026, 12, 1) },
+            new Patient { Id = 4,  FullName = "Литвин Анна Сергіївна",     BirthDate = new DateTime(2001, 5, 9),   Phone = "+380664445566", CardNumber = "10000004", DoctorId = 3, CreatedAt = new DateTime(2026, 12, 1) },
+            new Patient { Id = 5,  FullName = "Гончар Петро Миколайович",  BirthDate = new DateTime(1949, 1, 30),  Phone = "+380505556677", CardNumber = "10000005", DoctorId = 2, CreatedAt = new DateTime(2026, 12, 1) },
+            new Patient { Id = 6,  FullName = "Савчук Ірина Василівна",    BirthDate = new DateTime(1985, 9, 17),  Phone = "+380976667788", CardNumber = "10000006", DoctorId = 3, CreatedAt = new DateTime(2026, 12, 1) },
+            new Patient { Id = 7,  FullName = "Бондар Василь Андрійович",  BirthDate = new DateTime(1962, 4, 2),   Phone = "+380687778899", CardNumber = "10000007", DoctorId = 1, CreatedAt = new DateTime(2026, 12, 1) },
+            new Patient { Id = 8,  FullName = "Остапенко Юлія Романівна",  BirthDate = new DateTime(2004, 12, 25), Phone = "+380638889900", CardNumber = "10000008", DoctorId = 2, CreatedAt = new DateTime(2026, 12, 1) },
+            new Patient { Id = 9,  FullName = "Шевчук Андрій Олегович",    BirthDate = new DateTime(1955, 8, 8),   Phone = "+380951231231", CardNumber = "10000009", DoctorId = 2, CreatedAt = new DateTime(2026, 12, 1) },
+            new Patient { Id = 10, FullName = "Кузьменко Дарина Ігорівна", BirthDate = new DateTime(1998, 3, 19),  Phone = "+380731112244", CardNumber = "10000010", DoctorId = 3, CreatedAt = new DateTime(2026, 12, 1) }
         );
     }
 }

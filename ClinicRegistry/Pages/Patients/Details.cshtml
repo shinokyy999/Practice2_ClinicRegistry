@@ -12,6 +12,7 @@
     <dt class="col-sm-3">Дата народження</dt>  <dd class="col-sm-9">@Model.Patient.BirthDate.ToString("dd.MM.yyyy") (@Model.Patient.Age р.)</dd>
     <dt class="col-sm-3">Телефон</dt>          <dd class="col-sm-9">@Model.Patient.Phone</dd>
     <dt class="col-sm-3">Номер картки</dt>     <dd class="col-sm-9">@Model.Patient.CardNumber</dd>
+    <dt class="col-sm-3">Картку створено</dt>  <dd class="col-sm-9">@Model.Patient.CreatedAt.ToString("dd.MM.yyyy HH:mm")</dd>
 </dl>
 
 <a asp-page="Index" class="btn btn-secondary">До списку</a>

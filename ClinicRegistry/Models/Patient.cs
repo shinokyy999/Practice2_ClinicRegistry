@@ -34,6 +34,10 @@ public class Patient
     [Display(Name = "В архіві")]
     public bool IsArchived { get; set; }
 
+    // Коли картку створено (додано другою міграцією AddCreatedAt)
+    [Display(Name = "Дата створення картки")]
+    public DateTime CreatedAt { get; set; }
+
     // Зовнішній ключ на лікаря
     [Display(Name = "Лікар")]
     [Range(1, int.MaxValue, ErrorMessage = "Оберіть лікаря.")]
