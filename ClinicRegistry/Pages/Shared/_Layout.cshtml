@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+@* Налаштування поліклініки з appsettings.json (розділ Clinic) *@
+@inject Microsoft.Extensions.Options.IOptions<ClinicRegistry.Services.ClinicOptions> Clinic
+<!DOCTYPE html>
 <html lang="uk">
 <head>
     <meta charset="utf-8" />
@@ -33,7 +35,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; @DateTime.Now.Year – Електронна реєстратура поліклініки
+            &copy; @DateTime.Now.Year – @Clinic.Value.Name, електронна реєстратура. Тел.: @Clinic.Value.Phone
         </div>
     </footer>
 

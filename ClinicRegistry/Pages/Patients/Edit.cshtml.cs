@@ -1,23 +1,28 @@
-using ClinicRegistry.Data;
 using ClinicRegistry.Models;
+using ClinicRegistry.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 
 namespace ClinicRegistry.Pages.Patients;
 
 public class EditModel : PageModel
 {
-    private readonly AppDbContext _context;
-    public EditModel(AppDbContext context) => _context = context;
+    private readonly IPatientService _patients;
+    private readonly IDoctorService _doctors;
+
+    public EditModel(IPatientService patients, IDoctorService doctors)
+    {
+        _patients = patients;
+        _doctors = doctors;
+    }
 
     [BindProperty]
     public Patient Patient { get; set; } = default!;
 
     public async Task<IActionResult> OnGetAsync(int id)
     {
-        var patient = await _context.Patients.FindAsync(id);
+        var patient = await _patients.FindAsync(id);
         if (patient == null) return NotFound();
         Patient = patient;
         await LoadDoctorsAsync();
@@ -27,17 +32,14 @@ public class EditModel : PageModel
     public async Task<IActionResult> OnPostAsync(int id)
     {
         // 1) Беремо запис з бази (а не довіряємо всім полям форми)
-        var patient = await _context.Patients.FindAsync(id);
+        var patient = await _patients.FindAsync(id);
         if (patient == null) return NotFound();
 
-        // 2) Початкове значення маркера - з прихованого поля форми
-        _context.Entry(patient).Property(p => p.RowVersion).OriginalValue = Patient.RowVersion;
-
-        // 3) Номер картки унікальний (крім самого цього пацієнта)
-        if (await _context.Patients.AnyAsync(p => p.CardNumber == Patient.CardNumber && p.Id != id))
+        // 2) Номер картки унікальний (крім самого цього пацієнта)
+        if (await _patients.CardExistsAsync(Patient.CardNumber, id))
             ModelState.AddModelError("Patient.CardNumber", "Пацієнт з таким номером картки вже існує.");
 
-        // 4) Копіюємо з форми ТІЛЬКИ дозволені поля (захист від overposting).
+        // 3) Копіюємо з форми ТІЛЬКИ дозволені поля (захист від overposting).
         //    Поля IsArchived, CreatedAt з форми змінити не можна.
         bool ok = await TryUpdateModelAsync(patient, "Patient",
             p => p.FullName, p => p.BirthDate, p => p.Phone, p => p.CardNumber, p => p.DoctorId);
@@ -48,25 +50,21 @@ public class EditModel : PageModel
             return Page();
         }
 
-        try
+        // 4) Зберігаємо. RowVersion з прихованого поля - щоб помітити чужі зміни
+        if (!await _patients.UpdateAsync(patient, Patient.RowVersion))
         {
-            await _context.SaveChangesAsync();
-            TempData["Message"] = "Зміни збережено.";
-            return RedirectToPage("./Index");
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            // Хтось інший уже змінив цей запис - жоден рядок не оновився
             ModelState.AddModelError(string.Empty,
                 "Цей запис щойно змінив інший користувач. Перезавантажте сторінку і внесіть зміни ще раз.");
             await LoadDoctorsAsync();
             return Page();
         }
+
+        TempData["Message"] = "Зміни збережено.";
+        return RedirectToPage("./Index");
     }
 
     private async Task LoadDoctorsAsync()
     {
-        var doctors = await _context.Doctors.OrderBy(d => d.FullName).ToListAsync();
-        ViewData["Doctors"] = new SelectList(doctors, "Id", "FullTitle");
+        ViewData["Doctors"] = new SelectList(await _doctors.GetAllAsync(), "Id", "FullTitle");
     }
 }
