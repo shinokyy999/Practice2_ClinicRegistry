@@ -1,14 +1,13 @@
-using ClinicRegistry.Data;
 using ClinicRegistry.Models;
+using ClinicRegistry.Services;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 
 namespace ClinicRegistry.Pages.Doctors;
 
 public class InfoModel : PageModel
 {
-    private readonly AppDbContext _db;
-    public InfoModel(AppDbContext db) => _db = db;
+    private readonly IDoctorService _doctors;
+    public InfoModel(IDoctorService doctors) => _doctors = doctors;
 
     // Спеціальність лікаря з адреси (може бути порожньою)
     public string? Specialty { get; private set; }
@@ -22,7 +21,7 @@ public class InfoModel : PageModel
         if (!string.IsNullOrWhiteSpace(specialty))
         {
             Specialty = specialty;
-            Doctors = await _db.Doctors.Where(d => d.Specialty == specialty).ToListAsync();
+            Doctors = await _doctors.GetBySpecialtyAsync(specialty);
         }
     }
 }

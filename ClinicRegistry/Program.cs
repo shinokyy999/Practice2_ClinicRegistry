@@ -1,8 +1,17 @@
 using ClinicRegistry.Data;
+using ClinicRegistry.Services;
 using Microsoft.EntityFrameworkCore;
 
 // Створюємо "будівельника" застосунку, він читає налаштування (appsettings.json, launchSettings.json)
 var builder = WebApplication.CreateBuilder(args);
+
+// Українські літери в консолі (інакше в журналі будуть знаки питання)
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+// Журналювання: пишемо в консоль і у вікно Output (Debug). Рівні - в розділі "Logging" appsettings.json
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
+builder.Logging.AddDebug();
 
 // Реєструємо сервіс Razor Pages (без нього сторінки не працюватимуть)
 builder.Services.AddRazorPages();
@@ -10,6 +19,13 @@ builder.Services.AddRazorPages();
 // Реєструємо контекст бази даних. Рядок підключення беремо з appsettings.json
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Налаштування поліклініки з розділу "Clinic" -> клас ClinicOptions (IOptions<ClinicOptions>)
+builder.Services.Configure<ClinicOptions>(builder.Configuration.GetSection(ClinicOptions.Section));
+
+// Сервісний шар. Scoped - один об'єкт на один HTTP-запит (як і DbContext)
+builder.Services.AddScoped<IPatientService, PatientService>();
+builder.Services.AddScoped<IDoctorService, DoctorService>();
 
 // Збираємо застосунок. Далі налаштовуємо конвеєр middleware
 var app = builder.Build();

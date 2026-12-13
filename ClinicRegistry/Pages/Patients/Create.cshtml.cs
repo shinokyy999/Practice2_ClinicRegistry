@@ -1,16 +1,21 @@
-using ClinicRegistry.Data;
 using ClinicRegistry.Models;
+using ClinicRegistry.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 
 namespace ClinicRegistry.Pages.Patients;
 
 public class CreateModel : PageModel
 {
-    private readonly AppDbContext _context;
-    public CreateModel(AppDbContext context) => _context = context;
+    private readonly IPatientService _patients;
+    private readonly IDoctorService _doctors;
+
+    public CreateModel(IPatientService patients, IDoctorService doctors)
+    {
+        _patients = patients;
+        _doctors = doctors;
+    }
 
     // Дані з форми автоматично потрапляють у цю властивість
     [BindProperty]
@@ -24,7 +29,7 @@ public class CreateModel : PageModel
     public async Task<IActionResult> OnPostAsync()
     {
         // Номер картки має бути унікальним
-        if (await _context.Patients.AnyAsync(p => p.CardNumber == Patient.CardNumber))
+        if (await _patients.CardExistsAsync(Patient.CardNumber))
             ModelState.AddModelError("Patient.CardNumber", "Пацієнт з таким номером картки вже існує.");
 
         // Людина не може бути старшою за 120 років
@@ -38,8 +43,7 @@ public class CreateModel : PageModel
             return Page();
         }
 
-        _context.Patients.Add(Patient);
-        await _context.SaveChangesAsync();
+        await _patients.AddAsync(Patient);
         TempData["Message"] = $"Пацієнта {Patient.FullName} додано.";
         return RedirectToPage("./Index");   // Post-Redirect-Get
     }
@@ -47,7 +51,6 @@ public class CreateModel : PageModel
     // Список лікарів для випадаючого списку: value = Id, текст = "ПІБ (спеціальність)"
     private async Task LoadDoctorsAsync()
     {
-        var doctors = await _context.Doctors.OrderBy(d => d.FullName).ToListAsync();
-        ViewData["Doctors"] = new SelectList(doctors, "Id", "FullTitle");
+        ViewData["Doctors"] = new SelectList(await _doctors.GetAllAsync(), "Id", "FullTitle");
     }
 }
