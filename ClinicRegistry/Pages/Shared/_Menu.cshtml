@@ -14,6 +14,7 @@
                 <li class="nav-item"><a class="nav-link @(current == "/Index" ? "active" : "")" asp-page="/Index">Головна</a></li>
                 <li class="nav-item"><a class="nav-link @(current.StartsWith("/Patients") ? "active" : "")" asp-page="/Patients/Index">Пацієнти</a></li>
                 <li class="nav-item"><a class="nav-link @(current.StartsWith("/Doctors") ? "active" : "")" asp-page="/Doctors/Index">Лікарі</a></li>
+                <li class="nav-item"><a class="nav-link @(current.StartsWith("/Reports") ? "active" : "")" asp-page="/Reports/Index">Статистика</a></li>
                 <li class="nav-item"><a class="nav-link @(current == "/About" ? "active" : "")" asp-page="/About">Про нас</a></li>
                 <li class="nav-item"><a class="nav-link @(current == "/Contacts" ? "active" : "")" asp-page="/Contacts">Контакти</a></li>
             </ul>

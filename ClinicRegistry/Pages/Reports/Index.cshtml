@@ -1,0 +1,47 @@
+@page
+@model ClinicRegistry.Pages.Reports.IndexModel
+@{
+    ViewData["Title"] = "Статистика";
+}
+<h1 class="h3 mb-3">Статистика за лікарями</h1>
+
+@if (Model.Stats.Count == 0)
+{
+    <div class="alert alert-secondary">Даних поки немає.</div>
+}
+else
+{
+    <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Лікар</th><th>Спеціальність</th>
+                <th class="text-end">Пацієнтів</th>
+                <th class="text-end">Середній вік</th>
+                <th class="text-end">З них 60+</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var s in Model.Stats)
+        {
+            <tr>
+                <td>@s.Doctor</td>
+                <td>@s.Specialty</td>
+                <td class="text-end">@s.Count</td>
+                <td class="text-end">@s.AvgAge.ToString("N1")</td>
+                <td class="text-end">@s.Seniors</td>
+            </tr>
+        }
+        </tbody>
+        <tfoot class="fw-bold">
+            <tr>
+                <td colspan="2">Разом</td>
+                <td class="text-end">@Model.Stats.Sum(s => s.Count)</td>
+                <td></td>
+                <td class="text-end">@Model.Stats.Sum(s => s.Seniors)</td>
+            </tr>
+        </tfoot>
+    </table>
+    </div>
+    <p class="text-muted small">Лікарі без пацієнтів у звіт не потрапляють, бо групуються записи пацієнтів.</p>
+}
