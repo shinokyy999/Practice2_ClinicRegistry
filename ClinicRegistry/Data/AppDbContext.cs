@@ -1,18 +1,25 @@
 using ClinicRegistry.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClinicRegistry.Data;
 
-// Контекст бази даних: через нього працюємо з таблицями
-public class AppDbContext : DbContext
+// Контекст бази даних: через нього працюємо з таблицями.
+// IdentityDbContext додає таблиці користувачів і ролей (AspNetUsers, AspNetRoles, AspNetUserRoles ...)
+public class AppDbContext : IdentityDbContext<IdentityUser>
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
-    public DbSet<Doctor> Doctors => Set<Doctor>();     // таблиця Doctors
-    public DbSet<Patient> Patients => Set<Patient>();  // таблиця Patients
+    public DbSet<Doctor> Doctors => Set<Doctor>();             // таблиця Doctors
+    public DbSet<Patient> Patients => Set<Patient>();          // таблиця Patients
+    public DbSet<Appointment> Appointments => Set<Appointment>(); // таблиця Appointments
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // Обов'язково: налаштування таблиць Identity
+        base.OnModelCreating(modelBuilder);
+
         // Номер картки пацієнта має бути унікальним
         modelBuilder.Entity<Patient>()
             .HasIndex(p => p.CardNumber)
@@ -30,6 +37,16 @@ public class AppDbContext : DbContext
             .WithMany(d => d.Patients)
             .HasForeignKey(p => p.DoctorId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        // Записи на прийом: теж Restrict, а один лікар не може мати два записи на той самий час
+        modelBuilder.Entity<Appointment>()
+            .HasOne(a => a.Doctor)
+            .WithMany()
+            .HasForeignKey(a => a.DoctorId)
+            .OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<Appointment>()
+            .HasIndex(a => new { a.DoctorId, a.VisitTime })
+            .IsUnique();
 
         // Початкові дані (3 лікарі)
         modelBuilder.Entity<Doctor>().HasData(

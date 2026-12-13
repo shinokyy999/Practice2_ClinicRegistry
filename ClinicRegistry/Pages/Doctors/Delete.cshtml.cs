@@ -31,7 +31,7 @@ public class DeleteModel : PageModel
         if (!await _doctors.DeleteAsync(id))
         {
             ModelState.AddModelError(string.Empty,
-                "Неможливо видалити лікаря, до якого записані пацієнти. Спочатку передайте пацієнтів іншому лікарю.");
+                "Неможливо видалити лікаря, до якого записані пацієнти або є записи на прийом.");
             Doctor = doctor;
             PatientCount = await _doctors.CountPatientsAsync(id);
             return Page();

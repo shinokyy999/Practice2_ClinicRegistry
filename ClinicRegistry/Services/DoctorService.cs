@@ -50,8 +50,9 @@ public class DoctorService : IDoctorService
 
     public async Task<bool> DeleteAsync(int id)
     {
-        // Не видаляємо лікаря, у якого є пацієнти (зрозуміле повідомлення замість помилки бази)
-        if (await _context.Patients.AnyAsync(p => p.DoctorId == id))
+        // Не видаляємо лікаря, у якого є пацієнти або записи на прийом (зрозуміле повідомлення замість помилки бази)
+        if (await _context.Patients.AnyAsync(p => p.DoctorId == id) ||
+            await _context.Appointments.AnyAsync(a => a.DoctorId == id))
         {
             _logger.LogWarning("Спроба видалити лікаря {Id}, у якого є пацієнти", id);
             return false;

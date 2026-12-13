@@ -1,8 +1,10 @@
 @{
     // Шлях поточної сторінки, наприклад "/Patients/Index"
     string current = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+    bool isAdmin = User.IsInRole("Admin");
+    bool signedIn = User.Identity?.IsAuthenticated == true;
 }
-<nav class="navbar navbar-expand-sm navbar-dark clinic-navbar mb-4">
+<nav class="navbar navbar-expand-md navbar-dark clinic-navbar mb-4">
     <div class="container">
         <a class="navbar-brand fw-bold" asp-page="/Index">+ Реєстратура</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
@@ -12,11 +14,35 @@
         <div class="collapse navbar-collapse" id="mainMenu">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link @(current == "/Index" ? "active" : "")" asp-page="/Index">Головна</a></li>
-                <li class="nav-item"><a class="nav-link @(current.StartsWith("/Patients") ? "active" : "")" asp-page="/Patients/Index">Пацієнти</a></li>
                 <li class="nav-item"><a class="nav-link @(current.StartsWith("/Doctors") ? "active" : "")" asp-page="/Doctors/Index">Лікарі</a></li>
-                <li class="nav-item"><a class="nav-link @(current.StartsWith("/Reports") ? "active" : "")" asp-page="/Reports/Index">Статистика</a></li>
+                <li class="nav-item"><a class="nav-link @(current.StartsWith("/Appointments") ? "active" : "")" asp-page="/Appointments/Index">Запис на прийом</a></li>
+                @* Пункти тільки для адміністратора *@
+                @if (isAdmin)
+                {
+                    <li class="nav-item"><a class="nav-link @(current.StartsWith("/Patients") ? "active" : "")" asp-page="/Patients/Index">Пацієнти</a></li>
+                    <li class="nav-item"><a class="nav-link @(current.StartsWith("/Reports") ? "active" : "")" asp-page="/Reports/Index">Статистика</a></li>
+                }
                 <li class="nav-item"><a class="nav-link @(current == "/About" ? "active" : "")" asp-page="/About">Про нас</a></li>
                 <li class="nav-item"><a class="nav-link @(current == "/Contacts" ? "active" : "")" asp-page="/Contacts">Контакти</a></li>
+            </ul>
+            <ul class="navbar-nav">
+                @if (signedIn)
+                {
+                    <li class="nav-item">
+                        <span class="navbar-text me-2 small">@User.Identity!.Name @(isAdmin ? "(адміністратор)" : "")</span>
+                    </li>
+                    <li class="nav-item">
+                        @* Вихід - формою POST (з антифорджері-токеном) *@
+                        <form method="post" asp-page="/Account/Logout" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-light">Вийти</button>
+                        </form>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item"><a class="nav-link" asp-page="/Account/Login">Увійти</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-page="/Account/Register">Реєстрація</a></li>
+                }
             </ul>
         </div>
     </div>
