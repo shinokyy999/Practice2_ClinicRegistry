@@ -5,7 +5,11 @@
 }
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Лікарі поліклініки</h1>
-    <a asp-page="Create" class="btn btn-success">Додати лікаря</a>
+    @* Кнопки змінення бачить тільки адміністратор *@
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-page="Create" class="btn btn-success">Додати лікаря</a>
+    }
 </div>
 
 <div class="table-responsive">
@@ -23,8 +27,15 @@
             <td class="text-end">@d.PatientCount</td>
             <td class="text-end text-nowrap">
                 <a asp-page="./Details" asp-route-id="@d.Id" class="btn btn-sm btn-outline-secondary">Перегляд</a>
-                <a asp-page="./Edit" asp-route-id="@d.Id" class="btn btn-sm btn-outline-primary">Редагувати</a>
-                <a asp-page="./Delete" asp-route-id="@d.Id" class="btn btn-sm btn-outline-danger">Видалити</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-page="./Edit" asp-route-id="@d.Id" class="btn btn-sm btn-outline-primary">Редагувати</a>
+                    <a asp-page="./Delete" asp-route-id="@d.Id" class="btn btn-sm btn-outline-danger">Видалити</a>
+                }
+                else
+                {
+                    <a asp-page="/Appointments/Create" asp-route-doctorId="@d.Id" class="btn btn-sm btn-success">Записатися</a>
+                }
             </td>
         </tr>
     }
