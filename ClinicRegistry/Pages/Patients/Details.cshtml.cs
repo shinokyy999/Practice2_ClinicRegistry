@@ -1,35 +1,43 @@
-using ClinicRegistry.Data;
-using ClinicRegistry.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using ClinicRegistry.Data;
+using ClinicRegistry.Models;
 
-namespace ClinicRegistry.Pages.Patients;
-
-public class DetailsModel : PageModel
+namespace ClinicRegistry.Pages_Patients
 {
-    private readonly AppDbContext _db;
-    public DetailsModel(AppDbContext db) => _db = db;
-
-    public Patient Patient { get; private set; } = default!;
-
-    // id береться з адреси /Patients/Details/5
-    public async Task<IActionResult> OnGetAsync(int id)
+    public class DetailsModel : PageModel
     {
-        var p = await _db.Patients.Include(x => x.Doctor).FirstOrDefaultAsync(x => x.Id == id);
-        if (p == null) return NotFound();   // такого пацієнта немає - 404
-        Patient = p;
-        return Page();
-    }
+        private readonly ClinicRegistry.Data.AppDbContext _context;
 
-    // Кнопка "В архів"
-    public async Task<IActionResult> OnPostArchiveAsync(int id)
-    {
-        var p = await _db.Patients.FindAsync(id);
-        if (p == null) return NotFound();
-        p.IsArchived = true;
-        await _db.SaveChangesAsync();
-        TempData["Message"] = $"Картку {p.CardNumber} перенесено в архів.";
-        return RedirectToPage(new { id });   // повертаємось на цю ж сторінку
+        public DetailsModel(ClinicRegistry.Data.AppDbContext context)
+        {
+            _context = context;
+        }
+
+        public Patient Patient { get; set; } = default!;
+
+        public async Task<IActionResult> OnGetAsync(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var patient = await _context.Patients.FirstOrDefaultAsync(m => m.Id == id);
+
+            if (patient is not null)
+            {
+                Patient = patient;
+
+                return Page();
+            }
+
+            return NotFound();
+        }
     }
 }

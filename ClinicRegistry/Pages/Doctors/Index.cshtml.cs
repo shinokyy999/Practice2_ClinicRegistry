@@ -1,23 +1,29 @@
-using ClinicRegistry.Data;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using ClinicRegistry.Data;
+using ClinicRegistry.Models;
 
-namespace ClinicRegistry.Pages.Doctors;
-
-public class IndexModel : PageModel
+namespace ClinicRegistry.Pages_Doctors
 {
-    private readonly AppDbContext _db;
-    public IndexModel(AppDbContext db) => _db = db;
-
-    // Один рядок таблиці: лікар + кількість його пацієнтів
-    public record DoctorRow(int Id, string FullName, string Specialty, int Cabinet, int PatientCount);
-    public List<DoctorRow> Rows { get; private set; } = new();
-
-    public async Task OnGetAsync()
+    public class IndexModel : PageModel
     {
-        Rows = await _db.Doctors
-            .OrderBy(d => d.FullName)
-            .Select(d => new DoctorRow(d.Id, d.FullName, d.Specialty, d.Cabinet, d.Patients.Count))
-            .ToListAsync();
+        private readonly ClinicRegistry.Data.AppDbContext _context;
+
+        public IndexModel(ClinicRegistry.Data.AppDbContext context)
+        {
+            _context = context;
+        }
+
+        public IList<Doctor> Doctor { get;set; } = default!;
+
+        public async Task OnGetAsync()
+        {
+            Doctor = await _context.Doctors.ToListAsync();
+        }
     }
 }

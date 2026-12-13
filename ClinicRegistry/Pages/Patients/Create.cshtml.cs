@@ -1,57 +1,45 @@
-using ClinicRegistry.Data;
-using ClinicRegistry.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using ClinicRegistry.Data;
+using ClinicRegistry.Models;
 
-namespace ClinicRegistry.Pages.Patients;
-
-public class CreateModel : PageModel
+namespace ClinicRegistry.Pages_Patients
 {
-    private readonly AppDbContext _db;
-    public CreateModel(AppDbContext db) => _db = db;
-
-    // Дані з форми автоматично потрапляють у цю властивість
-    [BindProperty]
-    public Patient Patient { get; set; } = new() { BirthDate = new DateTime(1990, 1, 1) };
-
-    public void OnGet()
+    public class CreateModel : PageModel
     {
-        LoadDoctors();
-    }
+        private readonly ClinicRegistry.Data.AppDbContext _context;
 
-    public async Task<IActionResult> OnPostAsync()
-    {
-        // 1) Перевірка атрибутів ([Required], [StringLength], [RegularExpression], [NotInFuture])
-        if (!ModelState.IsValid)
+        public CreateModel(ClinicRegistry.Data.AppDbContext context)
         {
-            LoadDoctors();
+            _context = context;
+        }
+
+        public IActionResult OnGet()
+        {
+        ViewData["DoctorId"] = new SelectList(_context.Doctors, "Id", "FullName");
             return Page();
         }
 
-        // 2) Номер картки має бути унікальним
-        if (_db.Patients.Any(p => p.CardNumber == Patient.CardNumber))
-            ModelState.AddModelError("Patient.CardNumber", "Пацієнт з таким номером картки вже існує.");
+        [BindProperty]
+        public Patient Patient { get; set; } = default!;
 
-        // 3) Загальна перевірка для всієї форми: людина не може бути старшою за 120 років
-        if (Patient.BirthDate < DateTime.Today.AddYears(-120))
-            ModelState.AddModelError(string.Empty, "Перевірте дату народження: вік більше 120 років.");
-
-        if (!ModelState.IsValid)
+        // For more information, see https://aka.ms/RazorPagesCRUD.
+        public async Task<IActionResult> OnPostAsync()
         {
-            LoadDoctors();
-            return Page();
+            if (!ModelState.IsValid)
+            {
+                return Page();
+            }
+
+            _context.Patients.Add(Patient);
+            await _context.SaveChangesAsync();
+
+            return RedirectToPage("./Index");
         }
-
-        _db.Patients.Add(Patient);
-        await _db.SaveChangesAsync();
-        TempData["Message"] = $"Пацієнта {Patient.FullName} додано.";
-        return RedirectToPage("Index");   // Post-Redirect-Get
-    }
-
-    // Список лікарів для випадного списку (value = Id, текст = ПІБ)
-    private void LoadDoctors()
-    {
-        ViewData["Doctors"] = new SelectList(_db.Doctors.OrderBy(d => d.FullName).ToList(), "Id", "FullName");
     }
 }

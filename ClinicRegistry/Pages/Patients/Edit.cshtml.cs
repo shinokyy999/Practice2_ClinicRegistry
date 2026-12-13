@@ -1,57 +1,78 @@
-using ClinicRegistry.Data;
-using ClinicRegistry.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using ClinicRegistry.Data;
+using ClinicRegistry.Models;
 
-namespace ClinicRegistry.Pages.Patients;
-
-public class EditModel : PageModel
+namespace ClinicRegistry.Pages_Patients
 {
-    private readonly AppDbContext _db;
-    public EditModel(AppDbContext db) => _db = db;
-
-    [BindProperty]
-    public Patient Patient { get; set; } = default!;
-
-    public async Task<IActionResult> OnGetAsync(int id)
+    public class EditModel : PageModel
     {
-        var p = await _db.Patients.FindAsync(id);
-        if (p == null) return NotFound();
-        Patient = p;
-        LoadDoctors();
-        return Page();
-    }
+        private readonly ClinicRegistry.Data.AppDbContext _context;
 
-    public async Task<IActionResult> OnPostAsync(int id)
-    {
-        // Номер картки унікальний (крім самого цього пацієнта)
-        if (_db.Patients.Any(p => p.CardNumber == Patient.CardNumber && p.Id != id))
-            ModelState.AddModelError("Patient.CardNumber", "Пацієнт з таким номером картки вже існує.");
-
-        if (!ModelState.IsValid)
+        public EditModel(ClinicRegistry.Data.AppDbContext context)
         {
-            LoadDoctors();
+            _context = context;
+        }
+
+        [BindProperty]
+        public Patient Patient { get; set; } = default!;
+
+        public async Task<IActionResult> OnGetAsync(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var patient =  await _context.Patients.FirstOrDefaultAsync(m => m.Id == id);
+            if (patient == null)
+            {
+                return NotFound();
+            }
+            Patient = patient;
+           ViewData["DoctorId"] = new SelectList(_context.Doctors, "Id", "FullName");
             return Page();
         }
 
-        var old = await _db.Patients.FindAsync(id);
-        if (old == null) return NotFound();
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more information, see https://aka.ms/RazorPagesCRUD.
+        public async Task<IActionResult> OnPostAsync()
+        {
+            if (!ModelState.IsValid)
+            {
+                return Page();
+            }
 
-        // Переписуємо поля старого запису новими значеннями
-        old.FullName = Patient.FullName;
-        old.DoctorId = Patient.DoctorId;
-        old.BirthDate = Patient.BirthDate;
-        old.Phone = Patient.Phone;
-        old.CardNumber = Patient.CardNumber;
-        await _db.SaveChangesAsync();
+            _context.Attach(Patient).State = EntityState.Modified;
 
-        TempData["Message"] = "Зміни збережено.";
-        return RedirectToPage("Details", new { id });
-    }
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!PatientExists(Patient.Id))
+                {
+                    return NotFound();
+                }
+                else
+                {
+                    throw;
+                }
+            }
 
-    private void LoadDoctors()
-    {
-        ViewData["Doctors"] = new SelectList(_db.Doctors.OrderBy(d => d.FullName).ToList(), "Id", "FullName");
+            return RedirectToPage("./Index");
+        }
+
+        private bool PatientExists(int id)
+        {
+            return _context.Patients.Any(e => e.Id == id);
+        }
     }
 }

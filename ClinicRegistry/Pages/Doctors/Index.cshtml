@@ -1,24 +1,48 @@
 @page
-@model ClinicRegistry.Pages.Doctors.IndexModel
+@model ClinicRegistry.Pages_Doctors.IndexModel
+
 @{
-    ViewData["Title"] = "Лікарі";
+    ViewData["Title"] = "Index";
 }
-<h1 class="h3">Лікарі поліклініки</h1>
-<div class="table-responsive">
-<table class="table table-hover">
-    <thead class="table-light">
-        <tr><th>ПІБ</th><th>Спеціальність</th><th class="text-end">Кабінет</th><th class="text-end">Пацієнтів</th></tr>
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Doctor[0].FullName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Doctor[0].Specialty)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Doctor[0].Cabinet)
+            </th>
+            <th></th>
+        </tr>
     </thead>
     <tbody>
-    @foreach (var d in Model.Rows)
-    {
+@foreach (var item in Model.Doctor) {
         <tr>
-            <td>@d.FullName</td>
-            <td><a asp-page="Info" asp-route-specialty="@d.Specialty">@d.Specialty</a></td>
-            <td class="text-end">@d.Cabinet</td>
-            <td class="text-end">@d.PatientCount</td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FullName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Specialty)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cabinet)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
         </tr>
-    }
+}
     </tbody>
 </table>
-</div>

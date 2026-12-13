@@ -1,21 +1,69 @@
-@page "{id:int}"
-@model ClinicRegistry.Pages.Patients.EditModel
+@page
+@model ClinicRegistry.Pages_Patients.EditModel
+
 @{
-    ViewData["Title"] = "Редагування";
+    ViewData["Title"] = "Edit";
 }
-<h1 class="h3 mb-3">Редагування пацієнта</h1>
+
+<h1>Edit</h1>
+
+<h4>Patient</h4>
+<hr />
 <div class="row">
-    <div class="col-lg-6">
-        <form method="post" novalidate>
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Patient.Id" />
-            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
-            <partial name="_Form" for="Patient" />
-            <button type="submit" class="btn btn-primary">Зберегти зміни</button>
-            <a asp-page="Details" asp-route-id="@Model.Patient.Id" class="btn btn-outline-secondary">Скасувати</a>
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="Patient.FullName" class="control-label"></label>
+                <input asp-for="Patient.FullName" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Patient.FullName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="Patient.BirthDate" class="control-label"></label>
+                <input asp-for="Patient.BirthDate" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Patient.BirthDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="Patient.Phone" class="control-label"></label>
+                <input asp-for="Patient.Phone" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Patient.Phone" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="Patient.CardNumber" class="control-label"></label>
+                <input asp-for="Patient.CardNumber" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Patient.CardNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Patient.IsArchived" /> @Html.DisplayNameFor(model => model.Patient.IsArchived)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="Patient.CreatedAt" class="control-label"></label>
+                <input asp-for="Patient.CreatedAt" class="form-control" />
+                <span asp-validation-for="Patient.CreatedAt" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Patient.DoctorId" class="control-label"></label>
+                <select asp-for="Patient.DoctorId" class="form-control" asp-items="ViewBag.DoctorId" ></select>
+                <span asp-validation-for="Patient.DoctorId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
         </form>
     </div>
 </div>
 
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }
