@@ -1,0 +1,18 @@
+@page "{code:int}"
+@{
+    // Код відповіді з адреси /StatusCode/404
+    int code = Convert.ToInt32(RouteData.Values["code"]);
+    ViewData["Title"] = code == 404 ? "Сторінку не знайдено" : "Помилка " + code;
+}
+<div class="text-center py-5">
+    <h1 class="display-3">@code</h1>
+    @if (code == 404)
+    {
+        <p class="lead">Такої сторінки або запису не існує. Перевірте адресу.</p>
+    }
+    else
+    {
+        <p class="lead">Сталася помилка під час обробки запиту.</p>
+    }
+    <a asp-page="/Index" class="btn btn-primary">На головну</a>
+</div>

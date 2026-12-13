@@ -1,0 +1,52 @@
+@page
+@model ClinicRegistry.Pages.Appointments.CreateModel
+@{
+    ViewData["Title"] = "Запис на прийом";
+}
+<h1 class="h3 mb-3">Запис на прийом до лікаря</h1>
+<p class="text-muted">Прийом з понеділка по п'ятницю, з @(Model.Options.WorkDayStart):00 до @(Model.Options.WorkDayEnd):00,
+    кожні @Model.Options.SlotMinutes хв.</p>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Appointment.DoctorId" class="form-label"></label> <span class="text-danger">*</span>
+                    <select asp-for="Appointment.DoctorId" class="form-select" asp-items="@(ViewData["Doctors"] as SelectList)">
+                        <option value="0">-- оберіть лікаря --</option>
+                    </select>
+                    <span asp-validation-for="Appointment.DoctorId" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Appointment.VisitTime" class="form-label"></label> <span class="text-danger">*</span>
+                    <input asp-for="Appointment.VisitTime" type="datetime-local" step="1800"
+                           asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+                    <span asp-validation-for="Appointment.VisitTime" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Appointment.PatientName" class="form-label"></label> <span class="text-danger">*</span>
+                    <input asp-for="Appointment.PatientName" class="form-control" />
+                    <span asp-validation-for="Appointment.PatientName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Appointment.Phone" class="form-label"></label> <span class="text-danger">*</span>
+                    <input asp-for="Appointment.Phone" class="form-control" placeholder="+380XXXXXXXXX" />
+                    <span asp-validation-for="Appointment.Phone" class="text-danger small"></span>
+                </div>
+                <div class="col-12 mb-3">
+                    <label asp-for="Appointment.Complaint" class="form-label"></label>
+                    <textarea asp-for="Appointment.Complaint" class="form-control" rows="2"></textarea>
+                    <span asp-validation-for="Appointment.Complaint" class="text-danger small"></span>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-success">Записатися</button>
+            <a asp-page="Index" class="btn btn-outline-secondary">Скасувати</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

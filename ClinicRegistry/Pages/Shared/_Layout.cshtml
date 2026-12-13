@@ -28,6 +28,15 @@
             </div>
         }
 
+        @* Повідомлення про помилку (наприклад, спроба скасувати чужий запис) *@
+        @if (TempData["Error"] is string err)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @err
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрити"></button>
+            </div>
+        }
+
         <main role="main" class="pb-3">
             @RenderBody()
         </main>

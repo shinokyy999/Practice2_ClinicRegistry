@@ -8,7 +8,7 @@
 <div class="p-5 mb-4 rounded-3 hero">
     <h1 class="display-5 fw-bold">Електронна реєстратура поліклініки</h1>
     <p class="fs-5">Запишіться до лікаря онлайн, без черги біля віконця.</p>
-    <a class="btn btn-light btn-lg" asp-page="/Patients/Index">Список пацієнтів</a>
+    <a class="btn btn-light btn-lg" asp-page="/Appointments/Create">Записатися на прийом</a>
 </div>
 
 @* Три картки-посилання на розділи *@
@@ -16,9 +16,9 @@
     <div class="col">
         <div class="card h-100 clinic-card">
             <div class="card-body">
-                <h5 class="card-title">Пацієнти</h5>
-                <p class="card-text">Список пацієнтів, їхні картки та лікарі.</p>
-                <a asp-page="/Patients/Index" class="btn btn-primary">Перейти</a>
+                <h5 class="card-title">Запис на прийом</h5>
+                <p class="card-text">Оберіть лікаря, дату і час. Свої записи можна скасувати.</p>
+                <a asp-page="/Appointments/Index" class="btn btn-primary">Перейти</a>
             </div>
         </div>
     </div>

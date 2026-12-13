@@ -1,4 +1,5 @@
 using ClinicRegistry.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClinicRegistry.Data;
@@ -38,5 +39,38 @@ public static class DbInitializer
             db.Patients.Add(p);
         }
         db.SaveChanges();
+    }
+
+    // Ролі Admin і User та два демо-користувачі.
+    // Паролі НЕ зберігаються в коді: їх беремо з секретів користувача (dotnet user-secrets)
+    public static async Task SeedUsersAsync(IServiceProvider services, IConfiguration config, ILogger logger)
+    {
+        var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+        var userManager = services.GetRequiredService<UserManager<IdentityUser>>();
+
+        foreach (var role in new[] { "Admin", "User" })
+            if (!await roleManager.RoleExistsAsync(role))
+                await roleManager.CreateAsync(new IdentityRole(role));
+
+        await CreateUserAsync(userManager, logger, "admin@clinic.local", config["Seed:AdminPassword"], "Admin");
+        await CreateUserAsync(userManager, logger, "user@clinic.local", config["Seed:UserPassword"], "User");
+    }
+
+    private static async Task CreateUserAsync(UserManager<IdentityUser> users, ILogger logger,
+                                              string email, string? password, string role)
+    {
+        if (await users.FindByEmailAsync(email) != null) return;   // вже є
+        if (string.IsNullOrEmpty(password))
+        {
+            logger.LogWarning("Пароль для {Email} не задано в секретах - користувача не створено", email);
+            return;
+        }
+        var user = new IdentityUser { UserName = email, Email = email, EmailConfirmed = true };
+        var result = await users.CreateAsync(user, password);
+        if (result.Succeeded)
+            await users.AddToRoleAsync(user, role);
+        else
+            logger.LogWarning("Не вдалося створити {Email}: {Errors}", email,
+                string.Join("; ", result.Errors.Select(e => e.Description)));
     }
 }
