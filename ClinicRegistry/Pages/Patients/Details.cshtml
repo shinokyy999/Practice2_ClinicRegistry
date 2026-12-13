@@ -1,22 +1,33 @@
 @page "{id:int}"
 @model ClinicRegistry.Pages.Patients.DetailsModel
 @{
-    ViewData["Title"] = "Деталі";
+    ViewData["Title"] = "Картка пацієнта";
 }
 <h1 class="h3">
     @Model.Patient.FullName
     @if (Model.Patient.IsArchived) { <span class="badge bg-secondary">архів</span> }
 </h1>
-<dl class="row">
-    <dt class="col-sm-3">Лікар</dt>            <dd class="col-sm-9">@Model.Patient.Doctor?.FullName (@Model.Patient.Doctor?.Specialty)</dd>
-    <dt class="col-sm-3">Дата народження</dt>  <dd class="col-sm-9">@Model.Patient.BirthDate.ToString("dd.MM.yyyy") (@Model.Patient.Age р.)</dd>
-    <dt class="col-sm-3">Телефон</dt>          <dd class="col-sm-9">@Model.Patient.Phone</dd>
-    <dt class="col-sm-3">Номер картки</dt>     <dd class="col-sm-9">@Model.Patient.CardNumber</dd>
-    <dt class="col-sm-3">Картку створено</dt>  <dd class="col-sm-9">@Model.Patient.CreatedAt.ToString("dd.MM.yyyy HH:mm")</dd>
-</dl>
 
-<a asp-page="Index" class="btn btn-secondary">До списку</a>
-<a asp-page="Edit" asp-route-id="@Model.Patient.Id" class="btn btn-primary">Редагувати</a>
+<div class="card mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Patient.Doctor)</dt>
+            <dd class="col-sm-8">@Model.Patient.Doctor?.FullName (@Model.Patient.Doctor?.Specialty, каб. @Model.Patient.Doctor?.Cabinet)</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Patient.BirthDate)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(m => m.Patient.BirthDate) (@Model.Patient.Age р.)</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Patient.Phone)</dt>
+            <dd class="col-sm-8">@Model.Patient.Phone</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Patient.CardNumber)</dt>
+            <dd class="col-sm-8">@Model.Patient.CardNumber</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Patient.CreatedAt)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(m => m.Patient.CreatedAt)</dd>
+        </dl>
+    </div>
+</div>
+
+<a asp-page="./Index" class="btn btn-secondary">До списку</a>
+<a asp-page="./Edit" asp-route-id="@Model.Patient.Id" class="btn btn-primary">Редагувати</a>
+<a asp-page="./Delete" asp-route-id="@Model.Patient.Id" class="btn btn-outline-danger">Видалити</a>
 @if (!Model.Patient.IsArchived)
 {
     <form method="post" asp-page-handler="Archive" asp-route-id="@Model.Patient.Id" class="d-inline">

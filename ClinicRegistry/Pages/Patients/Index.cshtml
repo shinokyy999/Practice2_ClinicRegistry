@@ -11,9 +11,9 @@
 }
 
 <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">Пацієнти (@Model.Patients.Count)</h1>
+    <h1 class="h3 mb-0">Пацієнти</h1>
     <div>
-        <a asp-page="Create" class="btn btn-success">+ Додати</a>
+        <a asp-page="Create" class="btn btn-success">Додати пацієнта</a>
         <a asp-page-handler="Export" class="btn btn-outline-success">CSV</a>
         <div class="btn-group">
             <a class="btn btn-outline-secondary @(view == "table" ? "active" : "")" asp-route-view="table" asp-route-search="@Model.Search">Таблиця</a>
@@ -48,29 +48,35 @@ else
     <div class="table-responsive">
     <table class="table table-striped table-hover align-middle">
         <thead class="table-light">
-            <tr><th>#</th><th>ПІБ</th><th>Лікар</th><th>Дата народження</th><th class="text-end">Вік</th><th>Телефон</th><th>Картка</th><th></th></tr>
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.Patients[0].FullName)</th>
+                <th>@Html.DisplayNameFor(m => m.Patients[0].BirthDate)</th>
+                <th class="text-end">@Html.DisplayNameFor(m => m.Patients[0].Age)</th>
+                <th>@Html.DisplayNameFor(m => m.Patients[0].Doctor)</th>
+                <th>@Html.DisplayNameFor(m => m.Patients[0].Phone)</th>
+                <th>@Html.DisplayNameFor(m => m.Patients[0].CardNumber)</th>
+                <th class="text-end">Дії</th>
+            </tr>
         </thead>
         <tbody>
-        @foreach (var p in Model.Patients)
+        @foreach (var item in Model.Patients)
         {
-            <tr class="@(p.Age >= 60 ? "table-warning" : "")">
-                <td>@p.Id</td>
+            <tr class="@(item.Age >= 60 ? "table-warning" : "")">
                 <td>
-                    @p.FullName
-                    @if (p.Age >= 60) { <span class="badge bg-warning text-dark">60+</span> }
-                    @if (p.IsArchived) { <span class="badge bg-secondary">архів</span> }
+                    @item.FullName
+                    @if (item.Age >= 60) { <span class="badge bg-warning text-dark">60+</span> }
+                    @if (item.IsArchived) { <span class="badge bg-secondary">архів</span> }
                 </td>
-                <td>@p.Doctor?.FullName</td>
-                <td>@p.BirthDate.ToString("dd.MM.yyyy")</td>
-                <td class="text-end">@p.Age</td>
-                <td>@p.Phone</td>
-                <td>@p.CardNumber</td>
-                <td class="text-nowrap">
-                    <a asp-page="Details" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">Деталі</a>
-                    <form method="post" asp-page-handler="Delete" asp-route-id="@p.Id" class="d-inline"
-                          onsubmit="return confirm('Видалити запис?');">
-                        <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
-                    </form>
+                <td>@Html.DisplayFor(m => item.BirthDate)</td>
+                <td class="text-end">@item.Age</td>
+                @* Лікар - ПІБ і спеціальність, а не номер DoctorId *@
+                <td>@item.Doctor?.FullName <span class="text-muted small">(@item.Doctor?.Specialty)</span></td>
+                <td>@item.Phone</td>
+                <td>@item.CardNumber</td>
+                <td class="text-end text-nowrap">
+                    <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Перегляд</a>
+                    <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Редагувати</a>
+                    <a asp-page="./Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Видалити</a>
                 </td>
             </tr>
         }

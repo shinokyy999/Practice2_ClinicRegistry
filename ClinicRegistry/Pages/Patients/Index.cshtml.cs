@@ -9,11 +9,12 @@ namespace ClinicRegistry.Pages.Patients;
 
 public class IndexModel : PageModel
 {
-    private readonly AppDbContext _db;
-    public IndexModel(AppDbContext db) => _db = db;   // контекст бази приходить через конструктор
+    private readonly AppDbContext _context;
+    public IndexModel(AppDbContext context) => _context = context;   // контекст приходить через конструктор
 
-    public List<Patient> Patients { get; private set; } = new();
-    public double AverageAge { get; private set; }
+    // Список пацієнтів (назва у множині - Patients)
+    public List<Patient> Patients { get; set; } = new();
+    public double AverageAge { get; set; }
 
     // Текст пошуку з адреси (?Search=...). SupportsGet = true - щоб працювало для GET
     [BindProperty(SupportsGet = true)]
@@ -22,9 +23,8 @@ public class IndexModel : PageModel
     public async Task OnGetAsync()
     {
         // Include - разом з пацієнтом завантажуємо його лікаря
-        var query = _db.Patients.Include(p => p.Doctor).AsQueryable();
+        var query = _context.Patients.Include(p => p.Doctor).AsNoTracking();
 
-        // Пошук за ПІБ
         if (!string.IsNullOrWhiteSpace(Search))
             query = query.Where(p => p.FullName.Contains(Search));
 
@@ -34,27 +34,10 @@ public class IndexModel : PageModel
             AverageAge = Patients.Average(p => p.Age);
     }
 
-    // Видалення: форма з asp-page-handler="Delete"
-    public async Task<IActionResult> OnPostDeleteAsync(int id)
-    {
-        var p = await _db.Patients.FindAsync(id);
-        if (p == null)
-        {
-            TempData["Message"] = "Запис не знайдено.";
-        }
-        else
-        {
-            _db.Patients.Remove(p);
-            await _db.SaveChangesAsync();
-            TempData["Message"] = "Запис видалено.";
-        }
-        return RedirectToPage();
-    }
-
     // Експорт у CSV: /Patients?handler=Export
     public async Task<IActionResult> OnGetExportAsync()
     {
-        var list = await _db.Patients.Include(p => p.Doctor).OrderBy(p => p.FullName).ToListAsync();
+        var list = await _context.Patients.Include(p => p.Doctor).OrderBy(p => p.FullName).ToListAsync();
 
         var sb = new StringBuilder();
         sb.AppendLine("Id;ПІБ;Лікар;Дата народження;Телефон;Номер картки");

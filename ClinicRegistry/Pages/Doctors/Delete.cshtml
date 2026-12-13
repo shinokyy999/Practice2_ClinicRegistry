@@ -1,0 +1,32 @@
+@page "{id:int}"
+@model ClinicRegistry.Pages.Doctors.DeleteModel
+@{
+    ViewData["Title"] = "Видалення лікаря";
+}
+<h1 class="h3">Видалення лікаря</h1>
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+@if (Model.PatientCount > 0)
+{
+    <div class="alert alert-warning">До цього лікаря записано пацієнтів: @Model.PatientCount.</div>
+}
+<div class="alert alert-danger"><strong>Увага!</strong> Цю дію неможливо скасувати.</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Doctor.FullName)</dt>
+            <dd class="col-sm-8">@Model.Doctor.FullName</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Doctor.Specialty)</dt>
+            <dd class="col-sm-8">@Model.Doctor.Specialty</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Doctor.Cabinet)</dt>
+            <dd class="col-sm-8">@Model.Doctor.Cabinet</dd>
+        </dl>
+    </div>
+</div>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Видалити</button>
+    <a asp-page="./Index" class="btn btn-outline-secondary">Скасувати</a>
+</form>

@@ -1,17 +1,20 @@
 @page "{id:int}"
 @model ClinicRegistry.Pages.Patients.EditModel
 @{
-    ViewData["Title"] = "Редагування";
+    ViewData["Title"] = "Редагування пацієнта";
 }
 <h1 class="h3 mb-3">Редагування пацієнта</h1>
-<div class="row">
-    <div class="col-lg-6">
+
+<div class="card">
+    <div class="card-body">
         <form method="post" novalidate>
             <input type="hidden" asp-for="Patient.Id" />
+            @* Маркер паралельності передаємо прихованим полем *@
+            <input type="hidden" asp-for="Patient.RowVersion" />
             <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
             <partial name="_Form" for="Patient" />
             <button type="submit" class="btn btn-primary">Зберегти зміни</button>
-            <a asp-page="Details" asp-route-id="@Model.Patient.Id" class="btn btn-outline-secondary">Скасувати</a>
+            <a asp-page="Index" class="btn btn-outline-secondary">Скасувати</a>
         </form>
     </div>
 </div>

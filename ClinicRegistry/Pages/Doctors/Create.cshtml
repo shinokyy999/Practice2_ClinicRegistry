@@ -1,0 +1,20 @@
+@page
+@model ClinicRegistry.Pages.Doctors.CreateModel
+@{
+    ViewData["Title"] = "Новий лікар";
+}
+<h1 class="h3 mb-3">Новий лікар</h1>
+<div class="card">
+    <div class="card-body">
+        <form method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <partial name="_DoctorForm" for="Doctor" />
+            <button type="submit" class="btn btn-success">Зберегти</button>
+            <a asp-page="Index" class="btn btn-outline-secondary">Скасувати</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

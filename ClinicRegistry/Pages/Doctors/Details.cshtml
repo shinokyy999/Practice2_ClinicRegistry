@@ -1,0 +1,34 @@
+@page "{id:int}"
+@model ClinicRegistry.Pages.Doctors.DetailsModel
+@{
+    ViewData["Title"] = "Лікар";
+}
+<h1 class="h3">@Model.Doctor.FullName</h1>
+<p class="text-muted">@Model.Doctor.Specialty, кабінет @Model.Doctor.Cabinet</p>
+
+<h2 class="h5">Пацієнти лікаря (@Model.Doctor.Patients.Count)</h2>
+@if (Model.Doctor.Patients.Count == 0)
+{
+    <p class="text-muted">До цього лікаря ще ніхто не записаний.</p>
+}
+else
+{
+    <div class="table-responsive">
+    <table class="table table-sm table-striped">
+        <thead class="table-light"><tr><th>ПІБ</th><th>Дата народження</th><th>Телефон</th></tr></thead>
+        <tbody>
+        @foreach (var p in Model.Doctor.Patients)
+        {
+            <tr>
+                <td><a asp-page="/Patients/Details" asp-route-id="@p.Id">@p.FullName</a></td>
+                <td>@p.BirthDate.ToString("dd.MM.yyyy")</td>
+                <td>@p.Phone</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+}
+
+<a asp-page="./Index" class="btn btn-secondary">До списку</a>
+<a asp-page="./Edit" asp-route-id="@Model.Doctor.Id" class="btn btn-primary">Редагувати</a>
