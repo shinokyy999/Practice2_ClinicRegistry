@@ -49,15 +49,16 @@ public class IndexModel : PageModel
 
         DoctorOptions = new SelectList(await _doctors.GetAllAsync(), "Id", "FullTitle", DoctorId);
 
-        if (AgeFrom.HasValue && AgeTo.HasValue && AgeFrom > AgeTo)
-        {
+        // Якщо вік «від» більший за «до» - показуємо помилку і шукаємо без фільтра віку.
+        // Значення в полях форми залишаються, щоб користувач міг їх виправити
+        bool badAge = AgeFrom.HasValue && AgeTo.HasValue && AgeFrom > AgeTo;
+        if (badAge)
             ModelState.AddModelError(string.Empty, "Вік «від» не може бути більшим за вік «до».");
-            AgeFrom = AgeTo = null;   // шукаємо без фільтра віку
-        }
 
         var filter = new PatientFilter
         {
-            Search = Search, DoctorId = DoctorId, AgeFrom = AgeFrom, AgeTo = AgeTo,
+            Search = Search, DoctorId = DoctorId,
+            AgeFrom = badAge ? null : AgeFrom, AgeTo = badAge ? null : AgeTo,
             SortOrder = SortOrder, PageIndex = PageIndex, PageSize = PageSize.Value
         };
         var (page, sql) = await _patients.GetPageAsync(filter);
