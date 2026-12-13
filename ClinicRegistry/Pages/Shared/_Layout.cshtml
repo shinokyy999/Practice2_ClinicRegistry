@@ -43,8 +43,10 @@
     </div>
 
     <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; @DateTime.Now.Year – @Clinic.Value.Name, електронна реєстратура. Тел.: @Clinic.Value.Phone
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>&copy; @DateTime.Now.Year – @Clinic.Value.Name, електронна реєстратура</span>
+            <span>Тел.: @Clinic.Value.Phone · Прийом пн–пт @(Clinic.Value.WorkDayStart):00–@(Clinic.Value.WorkDayEnd):00
+                · <a asp-page="/Contacts">Контакти</a></span>
         </div>
     </footer>
 

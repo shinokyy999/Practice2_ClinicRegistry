@@ -28,4 +28,11 @@ public class Doctor
     // Для випадаючих списків: "ПІБ (спеціальність)". У базі такого стовпця немає
     [NotMapped]
     public string FullTitle => $"{FullName} ({Specialty})";
+
+    // Ініціали для кружечка-аватара: "Мельник Ольга Василівна" -> "МО"
+    public static string MakeInitials(string fullName)
+    {
+        var parts = fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return string.Concat(parts.Take(2).Select(p => char.ToUpper(p[0])));
+    }
 }

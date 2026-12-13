@@ -5,19 +5,62 @@
 }
 
 @* Банер ("герой") *@
-<div class="p-5 mb-4 rounded-3 hero">
+<div class="p-4 p-md-5 mb-4 rounded-4 hero">
     <h1 class="display-5 fw-bold">Електронна реєстратура поліклініки</h1>
-    <p class="fs-5">Запишіться до лікаря онлайн, без черги біля віконця.</p>
-    <a class="btn btn-light btn-lg" asp-page="/Appointments/Create">Записатися на прийом</a>
+    <p class="fs-5 mb-4">Запишіться до лікаря онлайн, без черги біля віконця.</p>
+    <a class="btn btn-light btn-lg me-2 mb-2" asp-page="/Appointments/Create">Записатися на прийом</a>
+    <a class="btn btn-outline-light btn-lg mb-2" asp-page="/Doctors/Index">Наші лікарі</a>
 </div>
 
-@* Три картки-посилання на розділи *@
+@* Цифри *@
+<div class="row row-cols-1 row-cols-sm-3 g-3 mb-4">
+    <div class="col"><div class="stat-box"><div class="num">@Model.DoctorCount</div><div class="label">лікарів</div></div></div>
+    <div class="col"><div class="stat-box"><div class="num">@Model.Specialties.Count</div><div class="label">спеціальностей</div></div></div>
+    <div class="col"><div class="stat-box"><div class="num">@Model.Options.SlotMinutes хв</div><div class="label">триває один прийом</div></div></div>
+</div>
+
+@* Як записатися - три кроки *@
+<h2 class="h4 mb-3">Як записатися</h2>
+<div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+    <div class="col">
+        <div class="card h-100"><div class="card-body">
+            <span class="step-num mb-2">1</span>
+            <h3 class="h6">Увійдіть або зареєструйтесь</h3>
+            <p class="small text-muted mb-0">Потрібна лише електронна пошта і пароль.</p>
+        </div></div>
+    </div>
+    <div class="col">
+        <div class="card h-100"><div class="card-body">
+            <span class="step-num mb-2">2</span>
+            <h3 class="h6">Оберіть лікаря і час</h3>
+            <p class="small text-muted mb-0">Прийом пн–пт з @(Model.Options.WorkDayStart):00 до @(Model.Options.WorkDayEnd):00.</p>
+        </div></div>
+    </div>
+    <div class="col">
+        <div class="card h-100"><div class="card-body">
+            <span class="step-num mb-2">3</span>
+            <h3 class="h6">Прийдіть у свій кабінет</h3>
+            <p class="small text-muted mb-0">Номер кабінету видно у списку «Мої записи».</p>
+        </div></div>
+    </div>
+</div>
+
+@* Спеціальності - посилання на список лікарів з фільтром *@
+<h2 class="h4 mb-3">Спеціальності</h2>
+<div class="mb-4">
+    @foreach (var s in Model.Specialties)
+    {
+        <a asp-page="/Doctors/Index" asp-route-specialty="@s" class="spec-chip">@s</a>
+    }
+</div>
+
+@* Картки-посилання на розділи *@
 <div class="row row-cols-1 row-cols-md-3 g-3">
     <div class="col">
         <div class="card h-100 clinic-card">
             <div class="card-body">
-                <h5 class="card-title">Запис на прийом</h5>
-                <p class="card-text">Оберіть лікаря, дату і час. Свої записи можна скасувати.</p>
+                <h5 class="card-title">Мої записи</h5>
+                <p class="card-text">Перегляньте або скасуйте свої записи на прийом.</p>
                 <a asp-page="/Appointments/Index" class="btn btn-primary">Перейти</a>
             </div>
         </div>
@@ -25,9 +68,9 @@
     <div class="col">
         <div class="card h-100 clinic-card">
             <div class="card-body">
-                <h5 class="card-title">Лікарі</h5>
-                <p class="card-text">Хто приймає і в якому кабінеті.</p>
-                <a asp-page="/Doctors/Index" class="btn btn-primary">Перейти</a>
+                <h5 class="card-title">Про поліклініку</h5>
+                <p class="card-text">Хто ми і як працює реєстратура.</p>
+                <a asp-page="/About" class="btn btn-primary">Перейти</a>
             </div>
         </div>
     </div>

@@ -51,3 +51,71 @@ h1, .h3 { color: #0b7a75; }
 .input-validation-error { border-color: #dc3545; background-color: #fff5f5; }
 .input-validation-error:focus { box-shadow: 0 0 0 .25rem rgba(220, 53, 69, .25); }
 .validation-summary-valid { display: none; }
+
+/* ===== Оформлення (день 13): кольори, картки лікарів, головна сторінка ===== */
+:root {
+  --clinic-main: #0b7a75;      /* основний бірюзовий */
+  --clinic-dark: #085c58;      /* темніший - для наведення */
+  --clinic-light: #e6f4f3;     /* світлий фон блоків */
+  --clinic-accent: #ffb703;    /* жовтий акцент */
+}
+
+body { background-color: #f6f9f9; }
+
+/* Кнопки в кольорах поліклініки */
+.btn-primary { background-color: var(--clinic-main); border-color: var(--clinic-main); }
+.btn-primary:hover, .btn-primary:focus { background-color: var(--clinic-dark); border-color: var(--clinic-dark); }
+.btn-outline-primary { color: var(--clinic-main); border-color: var(--clinic-main); }
+.btn-outline-primary:hover { background-color: var(--clinic-main); border-color: var(--clinic-main); color: #fff; }
+a { color: var(--clinic-main); }
+.navbar a, .btn { text-decoration: none; }
+
+/* Таблиці і картки - на білому фоні з легкою тінню */
+.table-responsive, .card { background: #fff; border-radius: .75rem; }
+.card { border: 0; box-shadow: 0 2px 10px rgba(0, 0, 0, .06); }
+
+/* Банер на головній */
+.hero { position: relative; overflow: hidden; }
+.hero::after {               /* великий напівпрозорий хрестик праворуч */
+  content: "+";
+  position: absolute; right: 2rem; top: -3rem;
+  font-size: 16rem; font-weight: 700; line-height: 1;
+  color: rgba(255, 255, 255, .12);
+}
+
+/* Блок з цифрами */
+.stat-box { background: #fff; border-radius: .75rem; padding: 1.25rem; text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .06); }
+.stat-box .num { font-size: 2.2rem; font-weight: 700; color: var(--clinic-main); }
+.stat-box .label { color: #6c757d; }
+
+/* Кроки "як записатися" */
+.step-num { width: 2.5rem; height: 2.5rem; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-weight: 700;
+            background: var(--clinic-accent); color: #333; }
+
+/* Значки спеціальностей */
+.spec-chip { display: inline-block; padding: .35rem .8rem; margin: 0 .35rem .5rem 0;
+             border-radius: 2rem; background: var(--clinic-light); color: var(--clinic-dark); }
+.spec-chip:hover, .spec-chip.active { background: var(--clinic-main); color: #fff; }
+
+/* Картка лікаря */
+.doctor-card { transition: transform .15s, box-shadow .15s; }
+.doctor-card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0, 0, 0, .12); }
+.avatar { width: 3.5rem; height: 3.5rem; border-radius: 50%; flex-shrink: 0;
+          display: flex; align-items: center; justify-content: center;
+          background: var(--clinic-main); color: #fff; font-weight: 700; font-size: 1.2rem; }
+.avatar-lg { width: 5rem; height: 5rem; font-size: 1.8rem; }
+
+/* Блоки сторінки "Контакти" */
+.info-tile { background: var(--clinic-light); border-radius: .75rem; padding: 1.25rem; height: 100%; }
+.info-tile h2 { font-size: 1.1rem; color: var(--clinic-dark); }
+
+/* Футер */
+.footer { background: #fff; }
+
+/* Посилання-значки без підкреслення; футер завжди внизу вікна */
+.spec-chip { text-decoration: none; }
+body { margin-bottom: 0; min-height: 100vh; display: flex; flex-direction: column; }
+body > .container { flex: 1 0 auto; }
+body > header, body > .container, body > footer { width: 100%; min-width: 0; }

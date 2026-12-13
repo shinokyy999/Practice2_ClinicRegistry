@@ -19,6 +19,27 @@ public static class DbInitializer
             db.SaveChanges();
         }
 
+        // Ще 9 лікарів різних спеціальностей (перші три додає міграція InitialCreate).
+        // Додаємо тільки тих, кого ще немає (перевіряємо за ПІБ)
+        var moreDoctors = new List<Doctor>
+        {
+            new() { FullName = "Шевченко Андрій Олександрович", Specialty = "терапевт",       Cabinet = 102 },
+            new() { FullName = "Литвиненко Ірина Павлівна",     Specialty = "педіатр",        Cabinet = 115 },
+            new() { FullName = "Ткаченко Олег Вікторович",      Specialty = "хірург",         Cabinet = 120 },
+            new() { FullName = "Савченко Марія Юріївна",        Specialty = "офтальмолог",    Cabinet = 214 },
+            new() { FullName = "Гончаренко Василь Петрович",    Specialty = "отоларинголог",  Cabinet = 218 },
+            new() { FullName = "Бондар Людмила Степанівна",     Specialty = "ендокринолог",   Cabinet = 301 },
+            new() { FullName = "Поліщук Тетяна Миколаївна",     Specialty = "дерматолог",     Cabinet = 305 },
+            new() { FullName = "Козак Роман Ігорович",          Specialty = "травматолог",    Cabinet = 122 },
+            new() { FullName = "Мазур Оксана Володимирівна",    Specialty = "кардіолог",      Cabinet = 206 },
+        };
+        foreach (var d in moreDoctors)
+        {
+            if (!db.Doctors.Any(x => x.FullName == d.FullName))
+                db.Doctors.Add(d);
+        }
+        db.SaveChanges();
+
         // Для перевірки пошуку і сторінок потрібно хоча б 15 пацієнтів.
         // Додаємо демо-пацієнтів, яких ще немає (перевіряємо за номером картки)
         var demo = new List<Patient>

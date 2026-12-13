@@ -18,4 +18,7 @@ public interface IDoctorService
 }
 
 // Рядок таблиці лікарів
-public record DoctorRow(int Id, string FullName, string Specialty, int Cabinet, int PatientCount);
+public record DoctorRow(int Id, string FullName, string Specialty, int Cabinet, int PatientCount)
+{
+    public string Initials => Doctor.MakeInitials(FullName);
+}

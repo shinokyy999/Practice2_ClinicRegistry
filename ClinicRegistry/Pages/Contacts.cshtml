@@ -1,12 +1,39 @@
 @page
 @model ContactsModel
+@* Назву, телефон і години прийому беремо з appsettings.json, щоб усюди на сайті вони були однакові *@
+@inject Microsoft.Extensions.Options.IOptions<ClinicRegistry.Services.ClinicOptions> Clinic
 @{
     ViewData["Title"] = "Контакти";
+    var c = Clinic.Value;
 }
-<h1>@ViewData["Title"]</h1>
-<ul>
-    <li>Адреса: м. Конотоп, вул. Лікарняна, 1</li>
-    <li>Телефон реєстратури: +380541234567</li>
-    <li>Email: registry@clinic.example</li>
-    <li>Години роботи: пн–пт 8:00–18:00, сб 9:00–13:00, нд – вихідний</li>
-</ul>
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+<div class="row row-cols-1 row-cols-md-2 g-3 mb-4">
+    <div class="col">
+        <div class="info-tile">
+            <h2>Адреса</h2>
+            <p class="mb-0">@c.Name<br />м. Конотоп, вул. Лікарняна, 1</p>
+        </div>
+    </div>
+    <div class="col">
+        <div class="info-tile">
+            <h2>Телефон реєстратури</h2>
+            <p class="mb-0"><a href="tel:@c.Phone.Replace(" ", "")">@c.Phone</a></p>
+        </div>
+    </div>
+    <div class="col">
+        <div class="info-tile">
+            <h2>Електронна пошта</h2>
+            <p class="mb-0"><a href="mailto:registry@clinic.example">registry@clinic.example</a></p>
+        </div>
+    </div>
+    <div class="col">
+        <div class="info-tile">
+            <h2>Години прийому лікарів</h2>
+            <p class="mb-0">Понеділок – п'ятниця: @(c.WorkDayStart):00 – @(c.WorkDayEnd):00<br />
+                Субота, неділя – вихідні</p>
+        </div>
+    </div>
+</div>
+
+<a asp-page="/Appointments/Create" class="btn btn-success">Записатися на прийом онлайн</a>
