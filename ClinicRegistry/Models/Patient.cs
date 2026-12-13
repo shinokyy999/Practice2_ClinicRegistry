@@ -16,6 +16,7 @@ public class Patient
     [Display(Name = "Дата народження")]
     [Required(ErrorMessage = "Вкажіть дату народження.")]
     [DataType(DataType.Date)]
+    [DisplayFormat(DataFormatString = "{0:dd.MM.yyyy}")]
     [NotInFuture]
     public DateTime BirthDate { get; set; }
 
@@ -35,7 +36,8 @@ public class Patient
     public bool IsArchived { get; set; }
 
     // Коли картку створено (додано другою міграцією AddCreatedAt)
-    [Display(Name = "Дата створення картки")]
+    [Display(Name = "Картку створено")]
+    [DisplayFormat(DataFormatString = "{0:dd.MM.yyyy HH:mm}")]
     public DateTime CreatedAt { get; set; }
 
     // Зовнішній ключ на лікаря
@@ -44,10 +46,17 @@ public class Patient
     public int DoctorId { get; set; }
 
     // Навігаційна властивість: сам лікар (заповнюється через Include)
+    [Display(Name = "Лікар")]
     public Doctor? Doctor { get; set; }
+
+    // Маркер паралельності (стовпець rowversion). База сама змінює його при кожному UPDATE.
+    // Якщо двоє редагують один запис, другий отримає повідомлення про конфлікт.
+    [Timestamp]
+    public byte[]? RowVersion { get; set; }
 
     // Вік рахуємо з дати народження ([NotMapped] - у базі такого стовпця немає)
     [NotMapped]
+    [Display(Name = "Вік")]
     public int Age
     {
         get

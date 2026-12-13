@@ -1,33 +1,33 @@
 @model Patient
-@* Спільні поля форми для сторінок Create і Edit *@
+@* Спільні поля форми для сторінок Create і Edit (сітка Bootstrap: 2 поля в рядку) *@
 
-<div class="mb-3">
-    <label asp-for="FullName" class="form-label"></label> <span class="text-danger">*</span>
-    <input asp-for="FullName" class="form-control" />
-    <span asp-validation-for="FullName" class="text-danger small"></span>
-</div>
-<div class="mb-3">
-    <label asp-for="DoctorId" class="form-label"></label> <span class="text-danger">*</span>
-    @* Список лікарів готує модель сторінки і кладе у ViewData["Doctors"] *@
-    <select asp-for="DoctorId" class="form-select" asp-items="@(ViewData["Doctors"] as SelectList)">
-        <option value="0">-- оберіть лікаря --</option>
-    </select>
-    <span asp-validation-for="DoctorId" class="text-danger small"></span>
-</div>
 <div class="row">
-    <div class="col-sm-6 mb-3">
+    <div class="col-md-6 mb-3">
+        <label asp-for="FullName" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="DoctorId" class="form-label"></label> <span class="text-danger">*</span>
+        @* Список лікарів готує модель сторінки і кладе у ViewData["Doctors"] *@
+        <select asp-for="DoctorId" class="form-select" asp-items="@(ViewData["Doctors"] as SelectList)">
+            <option value="0">-- оберіть лікаря --</option>
+        </select>
+        <span asp-validation-for="DoctorId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
         <label asp-for="BirthDate" class="form-label"></label> <span class="text-danger">*</span>
-        <input asp-for="BirthDate" class="form-control" />
+        <input asp-for="BirthDate" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
         <span asp-validation-for="BirthDate" class="text-danger small"></span>
     </div>
-    <div class="col-sm-6 mb-3">
+    <div class="col-md-6 mb-3">
         <label asp-for="Phone" class="form-label"></label> <span class="text-danger">*</span>
         <input asp-for="Phone" class="form-control" placeholder="+380XXXXXXXXX" />
         <span asp-validation-for="Phone" class="text-danger small"></span>
     </div>
-</div>
-<div class="mb-3">
-    <label asp-for="CardNumber" class="form-label"></label> <span class="text-danger">*</span>
-    <input asp-for="CardNumber" class="form-control" placeholder="8 цифр" />
-    <span asp-validation-for="CardNumber" class="text-danger small"></span>
+    <div class="col-md-6 mb-3">
+        <label asp-for="CardNumber" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="CardNumber" class="form-control" placeholder="8 цифр" />
+        <span asp-validation-for="CardNumber" class="text-danger small"></span>
+    </div>
 </div>

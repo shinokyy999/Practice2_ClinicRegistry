@@ -1,61 +1,36 @@
-@page
-@model ClinicRegistry.Pages_Patients.DetailsModel
-
+@page "{id:int}"
+@model ClinicRegistry.Pages.Patients.DetailsModel
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Картка пацієнта";
 }
+<h1 class="h3">
+    @Model.Patient.FullName
+    @if (Model.Patient.IsArchived) { <span class="badge bg-secondary">архів</span> }
+</h1>
 
-<h1>Details</h1>
+<div class="card mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Patient.Doctor)</dt>
+            <dd class="col-sm-8">@Model.Patient.Doctor?.FullName (@Model.Patient.Doctor?.Specialty, каб. @Model.Patient.Doctor?.Cabinet)</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Patient.BirthDate)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(m => m.Patient.BirthDate) (@Model.Patient.Age р.)</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Patient.Phone)</dt>
+            <dd class="col-sm-8">@Model.Patient.Phone</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Patient.CardNumber)</dt>
+            <dd class="col-sm-8">@Model.Patient.CardNumber</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Patient.CreatedAt)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(m => m.Patient.CreatedAt)</dd>
+        </dl>
+    </div>
+</div>
 
-<div>
-    <h4>Patient</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Patient.FullName)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Patient.FullName)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Patient.BirthDate)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Patient.BirthDate)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Patient.Phone)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Patient.Phone)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Patient.CardNumber)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Patient.CardNumber)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Patient.IsArchived)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Patient.IsArchived)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Patient.CreatedAt)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Patient.CreatedAt)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Patient.Doctor)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Patient.Doctor.FullName)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-page="./Edit" asp-route-id="@Model.Patient.Id">Edit</a> |
-    <a asp-page="./Index">Back to List</a>
-</div>
+<a asp-page="./Index" class="btn btn-secondary">До списку</a>
+<a asp-page="./Edit" asp-route-id="@Model.Patient.Id" class="btn btn-primary">Редагувати</a>
+<a asp-page="./Delete" asp-route-id="@Model.Patient.Id" class="btn btn-outline-danger">Видалити</a>
+@if (!Model.Patient.IsArchived)
+{
+    <form method="post" asp-page-handler="Archive" asp-route-id="@Model.Patient.Id" class="d-inline">
+        <button type="submit" class="btn btn-outline-dark">В архів</button>
+    </form>
+}

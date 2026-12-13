@@ -1,78 +1,72 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using ClinicRegistry.Data;
+using ClinicRegistry.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using ClinicRegistry.Data;
-using ClinicRegistry.Models;
 
-namespace ClinicRegistry.Pages_Patients
+namespace ClinicRegistry.Pages.Patients;
+
+public class EditModel : PageModel
 {
-    public class EditModel : PageModel
+    private readonly AppDbContext _context;
+    public EditModel(AppDbContext context) => _context = context;
+
+    [BindProperty]
+    public Patient Patient { get; set; } = default!;
+
+    public async Task<IActionResult> OnGetAsync(int id)
     {
-        private readonly ClinicRegistry.Data.AppDbContext _context;
+        var patient = await _context.Patients.FindAsync(id);
+        if (patient == null) return NotFound();
+        Patient = patient;
+        await LoadDoctorsAsync();
+        return Page();
+    }
 
-        public EditModel(ClinicRegistry.Data.AppDbContext context)
+    public async Task<IActionResult> OnPostAsync(int id)
+    {
+        // 1) Беремо запис з бази (а не довіряємо всім полям форми)
+        var patient = await _context.Patients.FindAsync(id);
+        if (patient == null) return NotFound();
+
+        // 2) Початкове значення маркера - з прихованого поля форми
+        _context.Entry(patient).Property(p => p.RowVersion).OriginalValue = Patient.RowVersion;
+
+        // 3) Номер картки унікальний (крім самого цього пацієнта)
+        if (await _context.Patients.AnyAsync(p => p.CardNumber == Patient.CardNumber && p.Id != id))
+            ModelState.AddModelError("Patient.CardNumber", "Пацієнт з таким номером картки вже існує.");
+
+        // 4) Копіюємо з форми ТІЛЬКИ дозволені поля (захист від overposting).
+        //    Поля IsArchived, CreatedAt з форми змінити не можна.
+        bool ok = await TryUpdateModelAsync(patient, "Patient",
+            p => p.FullName, p => p.BirthDate, p => p.Phone, p => p.CardNumber, p => p.DoctorId);
+
+        if (!ok || !ModelState.IsValid)
         {
-            _context = context;
-        }
-
-        [BindProperty]
-        public Patient Patient { get; set; } = default!;
-
-        public async Task<IActionResult> OnGetAsync(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var patient =  await _context.Patients.FirstOrDefaultAsync(m => m.Id == id);
-            if (patient == null)
-            {
-                return NotFound();
-            }
-            Patient = patient;
-           ViewData["DoctorId"] = new SelectList(_context.Doctors, "Id", "FullName");
+            await LoadDoctorsAsync();
             return Page();
         }
 
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more information, see https://aka.ms/RazorPagesCRUD.
-        public async Task<IActionResult> OnPostAsync()
+        try
         {
-            if (!ModelState.IsValid)
-            {
-                return Page();
-            }
-
-            _context.Attach(Patient).State = EntityState.Modified;
-
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!PatientExists(Patient.Id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-
+            await _context.SaveChangesAsync();
+            TempData["Message"] = "Зміни збережено.";
             return RedirectToPage("./Index");
         }
-
-        private bool PatientExists(int id)
+        catch (DbUpdateConcurrencyException)
         {
-            return _context.Patients.Any(e => e.Id == id);
+            // Хтось інший уже змінив цей запис - жоден рядок не оновився
+            ModelState.AddModelError(string.Empty,
+                "Цей запис щойно змінив інший користувач. Перезавантажте сторінку і внесіть зміни ще раз.");
+            await LoadDoctorsAsync();
+            return Page();
         }
+    }
+
+    private async Task LoadDoctorsAsync()
+    {
+        var doctors = await _context.Doctors.OrderBy(d => d.FullName).ToListAsync();
+        ViewData["Doctors"] = new SelectList(doctors, "Id", "FullTitle");
     }
 }

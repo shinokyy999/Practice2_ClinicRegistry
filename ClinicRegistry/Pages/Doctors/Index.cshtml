@@ -1,48 +1,33 @@
 @page
-@model ClinicRegistry.Pages_Doctors.IndexModel
-
+@model ClinicRegistry.Pages.Doctors.IndexModel
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Лікарі";
 }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Лікарі поліклініки</h1>
+    <a asp-page="Create" class="btn btn-success">Додати лікаря</a>
+</div>
 
-<h1>Index</h1>
-
-<p>
-    <a asp-page="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Doctor[0].FullName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Doctor[0].Specialty)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Doctor[0].Cabinet)
-            </th>
-            <th></th>
-        </tr>
+<div class="table-responsive">
+<table class="table table-striped table-hover align-middle">
+    <thead class="table-light">
+        <tr><th>ПІБ лікаря</th><th>Спеціальність</th><th class="text-end">Кабінет</th><th class="text-end">Пацієнтів</th><th class="text-end">Дії</th></tr>
     </thead>
     <tbody>
-@foreach (var item in Model.Doctor) {
+    @foreach (var d in Model.Doctors)
+    {
         <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.FullName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Specialty)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Cabinet)
-            </td>
-            <td>
-                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            <td>@d.FullName</td>
+            <td><a asp-page="Info" asp-route-specialty="@d.Specialty">@d.Specialty</a></td>
+            <td class="text-end">@d.Cabinet</td>
+            <td class="text-end">@d.PatientCount</td>
+            <td class="text-end text-nowrap">
+                <a asp-page="./Details" asp-route-id="@d.Id" class="btn btn-sm btn-outline-secondary">Перегляд</a>
+                <a asp-page="./Edit" asp-route-id="@d.Id" class="btn btn-sm btn-outline-primary">Редагувати</a>
+                <a asp-page="./Delete" asp-route-id="@d.Id" class="btn btn-sm btn-outline-danger">Видалити</a>
             </td>
         </tr>
-}
+    }
     </tbody>
 </table>
+</div>

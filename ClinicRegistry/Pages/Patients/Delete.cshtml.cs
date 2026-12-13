@@ -1,62 +1,39 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using ClinicRegistry.Data;
+using ClinicRegistry.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using ClinicRegistry.Data;
-using ClinicRegistry.Models;
 
-namespace ClinicRegistry.Pages_Patients
+namespace ClinicRegistry.Pages.Patients;
+
+public class DeleteModel : PageModel
 {
-    public class DeleteModel : PageModel
+    private readonly AppDbContext _context;
+    public DeleteModel(AppDbContext context) => _context = context;
+
+    public Patient Patient { get; set; } = default!;
+
+    // GET: показуємо, що саме буде видалено
+    public async Task<IActionResult> OnGetAsync(int id)
     {
-        private readonly ClinicRegistry.Data.AppDbContext _context;
+        var patient = await _context.Patients.Include(p => p.Doctor)
+                                             .AsNoTracking()
+                                             .FirstOrDefaultAsync(p => p.Id == id);
+        if (patient == null) return NotFound();
+        Patient = patient;
+        return Page();
+    }
 
-        public DeleteModel(ClinicRegistry.Data.AppDbContext context)
+    // POST: видаляємо (тільки методом POST, не GET)
+    public async Task<IActionResult> OnPostAsync(int id)
+    {
+        var patient = await _context.Patients.FindAsync(id);
+        if (patient != null)
         {
-            _context = context;
+            _context.Patients.Remove(patient);
+            await _context.SaveChangesAsync();
+            TempData["Message"] = $"Пацієнта {patient.FullName} видалено.";
         }
-
-        [BindProperty]
-        public Patient Patient { get; set; } = default!;
-
-        public async Task<IActionResult> OnGetAsync(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var patient = await _context.Patients.FirstOrDefaultAsync(m => m.Id == id);
-
-            if (patient is not null)
-            {
-                Patient = patient;
-
-                return Page();
-            }
-
-            return NotFound();
-        }
-
-        public async Task<IActionResult> OnPostAsync(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var patient = await _context.Patients.FindAsync(id);
-            if (patient != null)
-            {
-                Patient = patient;
-                _context.Patients.Remove(Patient);
-                await _context.SaveChangesAsync();
-            }
-
-            return RedirectToPage("./Index");
-        }
+        return RedirectToPage("./Index");
     }
 }

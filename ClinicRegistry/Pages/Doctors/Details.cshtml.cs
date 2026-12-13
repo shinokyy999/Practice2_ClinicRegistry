@@ -1,43 +1,27 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using ClinicRegistry.Data;
+using ClinicRegistry.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using ClinicRegistry.Data;
-using ClinicRegistry.Models;
 
-namespace ClinicRegistry.Pages_Doctors
+namespace ClinicRegistry.Pages.Doctors;
+
+public class DetailsModel : PageModel
 {
-    public class DetailsModel : PageModel
+    private readonly AppDbContext _context;
+    public DetailsModel(AppDbContext context) => _context = context;
+
+    public Doctor Doctor { get; set; } = default!;
+
+    public async Task<IActionResult> OnGetAsync(int id)
     {
-        private readonly ClinicRegistry.Data.AppDbContext _context;
-
-        public DetailsModel(ClinicRegistry.Data.AppDbContext context)
-        {
-            _context = context;
-        }
-
-        public Doctor Doctor { get; set; } = default!;
-
-        public async Task<IActionResult> OnGetAsync(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var doctor = await _context.Doctors.FirstOrDefaultAsync(m => m.Id == id);
-
-            if (doctor is not null)
-            {
-                Doctor = doctor;
-
-                return Page();
-            }
-
-            return NotFound();
-        }
+        // Include - разом з лікарем одразу завантажуємо список його пацієнтів
+        var doctor = await _context.Doctors
+            .Include(d => d.Patients.OrderBy(p => p.FullName))
+            .AsNoTracking()
+            .FirstOrDefaultAsync(d => d.Id == id);
+        if (doctor == null) return NotFound();
+        Doctor = doctor;
+        return Page();
     }
 }

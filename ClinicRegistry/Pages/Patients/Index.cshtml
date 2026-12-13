@@ -1,72 +1,87 @@
 @page
-@model ClinicRegistry.Pages_Patients.IndexModel
-
+@model ClinicRegistry.Pages.Patients.IndexModel
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Пацієнти";
+    // Яке подання показати: таблиця (за замовчуванням) або картки
+    string view = Request.Query["view"] == "cards" ? "cards" : "table";
 }
 
-<h1>Index</h1>
-
-<p>
-    <a asp-page="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Patient[0].FullName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Patient[0].BirthDate)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Patient[0].Phone)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Patient[0].CardNumber)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Patient[0].IsArchived)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Patient[0].CreatedAt)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Patient[0].Doctor)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model.Patient) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.FullName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.BirthDate)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Phone)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.CardNumber)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.IsArchived)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.CreatedAt)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Doctor.FullName)
-            </td>
-            <td>
-                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
+@section Header {
+    <div class="alert alert-info py-2">Пацієнти віком 60+ виділені жовтим кольором.</div>
 }
-    </tbody>
-</table>
+
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Пацієнти</h1>
+    <div>
+        <a asp-page="Create" class="btn btn-success">Додати пацієнта</a>
+        <a asp-page-handler="Export" class="btn btn-outline-success">CSV</a>
+        <div class="btn-group">
+            <a class="btn btn-outline-secondary @(view == "table" ? "active" : "")" asp-route-view="table" asp-route-search="@Model.Search">Таблиця</a>
+            <a class="btn btn-outline-secondary @(view == "cards" ? "active" : "")" asp-route-view="cards" asp-route-search="@Model.Search">Картки</a>
+        </div>
+    </div>
+</div>
+
+@* Пошук методом GET: текст потрапляє в адресу ?Search=... *@
+<form method="get" class="d-flex gap-2 mb-3">
+    <input type="hidden" name="view" value="@view" />
+    <input asp-for="Search" class="form-control" placeholder="Пошук за ПІБ" />
+    <button type="submit" class="btn btn-primary">Знайти</button>
+    <a asp-route-view="@view" class="btn btn-outline-secondary">Скинути</a>
+</form>
+
+@if (Model.Patients.Count == 0)
+{
+    <p class="text-muted">Записів немає</p>
+}
+else if (view == "cards")
+{
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        @foreach (var p in Model.Patients)
+        {
+            <div class="col"><partial name="_PatientCard" model="p" /></div>
+        }
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.Patients[0].FullName)</th>
+                <th>@Html.DisplayNameFor(m => m.Patients[0].BirthDate)</th>
+                <th class="text-end">@Html.DisplayNameFor(m => m.Patients[0].Age)</th>
+                <th>@Html.DisplayNameFor(m => m.Patients[0].Doctor)</th>
+                <th>@Html.DisplayNameFor(m => m.Patients[0].Phone)</th>
+                <th>@Html.DisplayNameFor(m => m.Patients[0].CardNumber)</th>
+                <th class="text-end">Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Patients)
+        {
+            <tr class="@(item.Age >= 60 ? "table-warning" : "")">
+                <td>
+                    @item.FullName
+                    @if (item.Age >= 60) { <span class="badge bg-warning text-dark">60+</span> }
+                    @if (item.IsArchived) { <span class="badge bg-secondary">архів</span> }
+                </td>
+                <td>@Html.DisplayFor(m => item.BirthDate)</td>
+                <td class="text-end">@item.Age</td>
+                @* Лікар - ПІБ і спеціальність, а не номер DoctorId *@
+                <td>@item.Doctor?.FullName <span class="text-muted small">(@item.Doctor?.Specialty)</span></td>
+                <td>@item.Phone</td>
+                <td>@item.CardNumber</td>
+                <td class="text-end text-nowrap">
+                    <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Перегляд</a>
+                    <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Редагувати</a>
+                    <a asp-page="./Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Видалити</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+    <p class="fw-bold">Усього пацієнтів: @Model.Patients.Count, середній вік: @Model.AverageAge.ToString("N1") р.</p>
+}

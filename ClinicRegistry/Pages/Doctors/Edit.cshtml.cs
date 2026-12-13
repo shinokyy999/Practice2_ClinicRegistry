@@ -1,77 +1,40 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 using ClinicRegistry.Data;
 using ClinicRegistry.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace ClinicRegistry.Pages_Doctors
+namespace ClinicRegistry.Pages.Doctors;
+
+public class EditModel : PageModel
 {
-    public class EditModel : PageModel
+    private readonly AppDbContext _context;
+    public EditModel(AppDbContext context) => _context = context;
+
+    [BindProperty]
+    public Doctor Doctor { get; set; } = default!;
+
+    public async Task<IActionResult> OnGetAsync(int id)
     {
-        private readonly ClinicRegistry.Data.AppDbContext _context;
+        var doctor = await _context.Doctors.FindAsync(id);
+        if (doctor == null) return NotFound();
+        Doctor = doctor;
+        return Page();
+    }
 
-        public EditModel(ClinicRegistry.Data.AppDbContext context)
+    public async Task<IActionResult> OnPostAsync(int id)
+    {
+        var doctor = await _context.Doctors.FindAsync(id);
+        if (doctor == null) return NotFound();
+
+        // Копіюємо з форми тільки ці три поля (захист від overposting)
+        if (!await TryUpdateModelAsync(doctor, "Doctor",
+                d => d.FullName, d => d.Specialty, d => d.Cabinet))
         {
-            _context = context;
-        }
-
-        [BindProperty]
-        public Doctor Doctor { get; set; } = default!;
-
-        public async Task<IActionResult> OnGetAsync(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var doctor =  await _context.Doctors.FirstOrDefaultAsync(m => m.Id == id);
-            if (doctor == null)
-            {
-                return NotFound();
-            }
-            Doctor = doctor;
             return Page();
         }
 
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more information, see https://aka.ms/RazorPagesCRUD.
-        public async Task<IActionResult> OnPostAsync()
-        {
-            if (!ModelState.IsValid)
-            {
-                return Page();
-            }
-
-            _context.Attach(Doctor).State = EntityState.Modified;
-
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!DoctorExists(Doctor.Id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-
-            return RedirectToPage("./Index");
-        }
-
-        private bool DoctorExists(int id)
-        {
-            return _context.Doctors.Any(e => e.Id == id);
-        }
+        await _context.SaveChangesAsync();
+        TempData["Message"] = "Зміни збережено.";
+        return RedirectToPage("./Index");
     }
 }

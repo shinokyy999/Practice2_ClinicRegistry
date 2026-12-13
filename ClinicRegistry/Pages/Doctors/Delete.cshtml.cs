@@ -1,62 +1,47 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using ClinicRegistry.Data;
+using ClinicRegistry.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using ClinicRegistry.Data;
-using ClinicRegistry.Models;
 
-namespace ClinicRegistry.Pages_Doctors
+namespace ClinicRegistry.Pages.Doctors;
+
+public class DeleteModel : PageModel
 {
-    public class DeleteModel : PageModel
+    private readonly AppDbContext _context;
+    public DeleteModel(AppDbContext context) => _context = context;
+
+    public Doctor Doctor { get; set; } = default!;
+    public int PatientCount { get; set; }
+
+    public async Task<IActionResult> OnGetAsync(int id)
     {
-        private readonly ClinicRegistry.Data.AppDbContext _context;
+        var doctor = await _context.Doctors.AsNoTracking().FirstOrDefaultAsync(d => d.Id == id);
+        if (doctor == null) return NotFound();
+        Doctor = doctor;
+        PatientCount = await _context.Patients.CountAsync(p => p.DoctorId == id);
+        return Page();
+    }
 
-        public DeleteModel(ClinicRegistry.Data.AppDbContext context)
+    public async Task<IActionResult> OnPostAsync(int id)
+    {
+        var doctor = await _context.Doctors.FindAsync(id);
+        if (doctor == null) return RedirectToPage("./Index");
+
+        // Не можна видалити лікаря, у якого є пацієнти.
+        // Перевіряємо самі, щоб показати зрозуміле повідомлення замість помилки бази
+        if (await _context.Patients.AnyAsync(p => p.DoctorId == id))
         {
-            _context = context;
+            ModelState.AddModelError(string.Empty,
+                "Неможливо видалити лікаря, до якого записані пацієнти. Спочатку передайте пацієнтів іншому лікарю.");
+            Doctor = doctor;
+            PatientCount = await _context.Patients.CountAsync(p => p.DoctorId == id);
+            return Page();
         }
 
-        [BindProperty]
-        public Doctor Doctor { get; set; } = default!;
-
-        public async Task<IActionResult> OnGetAsync(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var doctor = await _context.Doctors.FirstOrDefaultAsync(m => m.Id == id);
-
-            if (doctor is not null)
-            {
-                Doctor = doctor;
-
-                return Page();
-            }
-
-            return NotFound();
-        }
-
-        public async Task<IActionResult> OnPostAsync(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var doctor = await _context.Doctors.FindAsync(id);
-            if (doctor != null)
-            {
-                Doctor = doctor;
-                _context.Doctors.Remove(Doctor);
-                await _context.SaveChangesAsync();
-            }
-
-            return RedirectToPage("./Index");
-        }
+        _context.Doctors.Remove(doctor);
+        await _context.SaveChangesAsync();
+        TempData["Message"] = $"Лікаря {doctor.FullName} видалено.";
+        return RedirectToPage("./Index");
     }
 }

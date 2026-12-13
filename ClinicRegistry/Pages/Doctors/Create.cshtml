@@ -1,46 +1,20 @@
 @page
-@model ClinicRegistry.Pages_Doctors.CreateModel
-
-        @{
-        ViewData["Title"] = "Create";
-        }
-        
-        <h1>Create</h1>
-        
-    <h4>Doctor</h4>
-    <hr />
-    <div class="row">
-    <div class="col-md-4">
-    <form method="post">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <span class="text-danger">*</span>
-                <label asp-for="Doctor.FullName" class="control-label"></label>
-                <input asp-for="Doctor.FullName" class="form-control" aria-required="true"/>
-                <span asp-validation-for="Doctor.FullName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <span class="text-danger">*</span>
-                <label asp-for="Doctor.Specialty" class="control-label"></label>
-                <input asp-for="Doctor.Specialty" class="form-control" aria-required="true"/>
-                <span asp-validation-for="Doctor.Specialty" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Doctor.Cabinet" class="control-label"></label>
-                <input asp-for="Doctor.Cabinet" class="form-control" />
-                <span asp-validation-for="Doctor.Cabinet" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
+@model ClinicRegistry.Pages.Doctors.CreateModel
+@{
+    ViewData["Title"] = "Новий лікар";
+}
+<h1 class="h3 mb-3">Новий лікар</h1>
+<div class="card">
+    <div class="card-body">
+        <form method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <partial name="_DoctorForm" for="Doctor" />
+            <button type="submit" class="btn btn-success">Зберегти</button>
+            <a asp-page="Index" class="btn btn-outline-secondary">Скасувати</a>
         </form>
     </div>
 </div>
 
-<div>
-    <a asp-page="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <partial name="_ValidationScriptsPartial" />
 }
