@@ -138,11 +138,3 @@ else
         </ul>
     </nav>
 }
-
-@if (Model.Sql != null)
-{
-    <details class="mb-3">
-        <summary class="text-muted small">SQL-запит цієї сторінки (тільки в режимі Development)</summary>
-        <pre class="small bg-light p-2 border" style="white-space: pre-wrap">@Model.Sql</pre>
-    </details>
-}

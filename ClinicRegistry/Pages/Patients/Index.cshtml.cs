@@ -12,16 +12,13 @@ public class IndexModel : PageModel
 {
     private readonly IPatientService _patients;
     private readonly IDoctorService _doctors;
-    private readonly IWebHostEnvironment _env;
     private readonly ClinicOptions _options;
 
     // Сервіси приходять через конструктор (DI). Сторінка не працює з базою напряму
-    public IndexModel(IPatientService patients, IDoctorService doctors,
-                      IWebHostEnvironment env, IOptions<ClinicOptions> options)
+    public IndexModel(IPatientService patients, IDoctorService doctors, IOptions<ClinicOptions> options)
     {
         _patients = patients;
         _doctors = doctors;
-        _env = env;
         _options = options.Value;
     }
 
@@ -37,7 +34,6 @@ public class IndexModel : PageModel
 
     public PaginatedList<Patient> Patients { get; set; } = default!;
     public SelectList DoctorOptions { get; set; } = default!;
-    public string? Sql { get; set; }   // текст SQL-запиту (показуємо тільки в Development)
 
     public static readonly int[] PageSizes = { 5, 10, 20 };
 
@@ -61,9 +57,7 @@ public class IndexModel : PageModel
             AgeFrom = badAge ? null : AgeFrom, AgeTo = badAge ? null : AgeTo,
             SortOrder = SortOrder, PageIndex = PageIndex, PageSize = PageSize.Value
         };
-        var (page, sql) = await _patients.GetPageAsync(filter);
-        Patients = page;
-        if (_env.IsDevelopment()) Sql = sql;
+        Patients = await _patients.GetPageAsync(filter);
     }
 
     // Наступний напрям сортування для заголовка стовпця

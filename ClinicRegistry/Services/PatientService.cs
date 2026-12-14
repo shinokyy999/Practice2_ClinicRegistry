@@ -17,7 +17,7 @@ public class PatientService : IPatientService
         _logger = logger;
     }
 
-    public async Task<(PaginatedList<Patient> Page, string Sql)> GetPageAsync(PatientFilter f)
+    public async Task<PaginatedList<Patient>> GetPageAsync(PatientFilter f)
     {
         IQueryable<Patient> query = _context.Patients.Include(p => p.Doctor).AsNoTracking();
 
@@ -42,9 +42,7 @@ public class PatientService : IPatientService
             _            => query.OrderBy(p => p.FullName)
         };
 
-        var page = await PaginatedList<Patient>.CreateAsync(query, f.PageIndex, f.PageSize);
-        string sql = query.Skip((page.PageIndex - 1) * f.PageSize).Take(f.PageSize).ToQueryString();
-        return (page, sql);
+        return await PaginatedList<Patient>.CreateAsync(query, f.PageIndex, f.PageSize);
     }
 
     public Task<List<Patient>> GetAllAsync() =>

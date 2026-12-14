@@ -5,8 +5,8 @@ namespace ClinicRegistry.Services;
 // Що вміє сервіс пацієнтів. Сторінки знають тільки цей інтерфейс, а не базу даних
 public interface IPatientService
 {
-    // Одна сторінка списку з пошуком, фільтрами і сортуванням + текст SQL-запиту
-    Task<(PaginatedList<Patient> Page, string Sql)> GetPageAsync(PatientFilter filter);
+    // Одна сторінка списку з пошуком, фільтрами і сортуванням
+    Task<PaginatedList<Patient>> GetPageAsync(PatientFilter filter);
 
     Task<List<Patient>> GetAllAsync();                    // для експорту CSV
     Task<Patient?> GetDetailsAsync(int id);               // разом з лікарем, лише читання
